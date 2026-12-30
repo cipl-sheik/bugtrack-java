@@ -1,0 +1,4 @@
+public final class com/ciplnew/bugtracking/opentelemetry/agent/AgentMarker {
+	public fun <init> ()V
+}
+

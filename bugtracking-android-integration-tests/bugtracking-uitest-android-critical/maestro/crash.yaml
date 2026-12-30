@@ -1,0 +1,6 @@
+appId: com.ciplnew.bugtracking.uitest.android.critical
+---
+- launchApp
+- tapOn: "Crash"
+- launchApp
+- assertVisible: "Welcome!"

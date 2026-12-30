@@ -1,0 +1,34 @@
+public final class com/ciplnew/bugtracking/ktorClient/BuildConfig {
+	public static final field BUGTRACK_KTOR_CLIENT_SDK_NAME Ljava/lang/String;
+	public static final field VERSION_NAME Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/ktorClient/BugTrackKtorClientPluginConfig {
+	public fun <init> ()V
+	public final fun getBeforeSpan ()Lcom/ciplnew/bugtracking/ktorClient/BugTrackKtorClientPluginConfig$BeforeSpanCallback;
+	public final fun getCaptureFailedRequests ()Z
+	public final fun getFailedRequestStatusCodes ()Ljava/util/List;
+	public final fun getFailedRequestTargets ()Ljava/util/List;
+	public final fun getScopes ()Lcom/ciplnew/bugtracking/IScopes;
+	public final fun setBeforeSpan (Lcom/ciplnew/bugtracking/ktorClient/BugTrackKtorClientPluginConfig$BeforeSpanCallback;)V
+	public final fun setCaptureFailedRequests (Z)V
+	public final fun setFailedRequestStatusCodes (Ljava/util/List;)V
+	public final fun setFailedRequestTargets (Ljava/util/List;)V
+	public final fun setScopes (Lcom/ciplnew/bugtracking/IScopes;)V
+}
+
+public abstract interface class com/ciplnew/bugtracking/ktorClient/BugTrackKtorClientPluginConfig$BeforeSpanCallback {
+	public abstract fun execute (Lcom/ciplnew/bugtracking/ISpan;Lio/ktor/client/request/HttpRequest;)Lcom/ciplnew/bugtracking/ISpan;
+}
+
+public class com/ciplnew/bugtracking/ktorClient/BugTrackKtorClientPluginContextHook : io/ktor/client/plugins/api/ClientHook {
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;)V
+	protected final fun getScopes ()Lcom/ciplnew/bugtracking/IScopes;
+	public synthetic fun install (Lio/ktor/client/HttpClient;Ljava/lang/Object;)V
+	public fun install (Lio/ktor/client/HttpClient;Lkotlin/jvm/functions/Function2;)V
+}
+
+public final class com/ciplnew/bugtracking/ktorClient/BugTrackKtorClientPluginKt {
+	public static final fun getBugTrackKtorClientPlugin ()Lio/ktor/client/plugins/api/ClientPlugin;
+}
+

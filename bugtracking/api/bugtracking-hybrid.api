@@ -1,0 +1,724 @@
+public final class com/ciplnew/bugtracking/Baggage {
+	public fun <init> (Lcom/ciplnew/bugtracking/ILogger;)V
+	public fun setSampleRand (Ljava/lang/Double;)V
+}
+
+public final class com/ciplnew/bugtracking/Breadcrumb : com/ciplnew/bugtracking/JsonSerializable, com/ciplnew/bugtracking/JsonUnknown, java/lang/Comparable {
+	public fun getData ()Ljava/util/Map;
+}
+
+public final class com/ciplnew/bugtracking/Breadcrumb$Deserializer : com/ciplnew/bugtracking/JsonDeserializer {
+	public fun <init> ()V
+	public fun deserialize (Lcom/ciplnew/bugtracking/ObjectReader;Lcom/ciplnew/bugtracking/ILogger;)Lcom/ciplnew/bugtracking/Breadcrumb;
+	public synthetic fun deserialize (Lcom/ciplnew/bugtracking/ObjectReader;Lcom/ciplnew/bugtracking/ILogger;)Ljava/lang/Object;
+}
+
+public abstract interface class com/ciplnew/bugtracking/CompositePerformanceCollector {
+	public abstract fun close ()V
+	public abstract fun onSpanFinished (Lcom/ciplnew/bugtracking/ISpan;)V
+	public abstract fun onSpanStarted (Lcom/ciplnew/bugtracking/ISpan;)V
+	public abstract fun start (Lcom/ciplnew/bugtracking/ITransaction;)V
+	public abstract fun start (Ljava/lang/String;)V
+	public abstract fun stop (Lcom/ciplnew/bugtracking/ITransaction;)Ljava/util/List;
+	public abstract fun stop (Ljava/lang/String;)Ljava/util/List;
+}
+
+public final class com/ciplnew/bugtracking/DateUtils {
+	public static fun dateToSeconds (Ljava/util/Date;)D
+	public static fun doubleToBigDecimal (D)Ljava/math/BigDecimal;
+	public static fun getCurrentDateTime ()Ljava/util/Date;
+	public static fun getDateTime (J)Ljava/util/Date;
+	public static fun getDateTime (Ljava/lang/String;)Ljava/util/Date;
+	public static fun getDateTimeWithMillisPrecision (Ljava/lang/String;)Ljava/util/Date;
+	public static fun getTimestamp (Ljava/util/Date;)Ljava/lang/String;
+	public static fun millisToNanos (J)J
+	public static fun millisToSeconds (D)D
+	public static fun nanosToDate (J)Ljava/util/Date;
+	public static fun nanosToMillis (D)D
+	public static fun nanosToSeconds (J)D
+	public static fun secondsToNanos (J)J
+	public static fun toUtilDate (Lcom/ciplnew/bugtracking/BugTrackDate;)Ljava/util/Date;
+	public static fun toUtilDateNotNull (Lcom/ciplnew/bugtracking/BugTrackDate;)Ljava/util/Date;
+}
+
+public abstract interface class com/ciplnew/bugtracking/IConnectionStatusProvider : java/io/Closeable {
+	public abstract fun addConnectionStatusObserver (Lcom/ciplnew/bugtracking/IConnectionStatusProvider$IConnectionStatusObserver;)Z
+	public abstract fun getConnectionStatus ()Lcom/ciplnew/bugtracking/IConnectionStatusProvider$ConnectionStatus;
+	public abstract fun getConnectionType ()Ljava/lang/String;
+	public abstract fun removeConnectionStatusObserver (Lcom/ciplnew/bugtracking/IConnectionStatusProvider$IConnectionStatusObserver;)V
+}
+
+public abstract interface class com/ciplnew/bugtracking/IContinuousProfiler {
+	public abstract fun close (Z)V
+	public abstract fun getChunkId ()Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public abstract fun getProfileRecordingState (Lcom/ciplnew/bugtracking/protocol/BugTrackId;Lcom/ciplnew/bugtracking/BugTrackDate;Lcom/ciplnew/bugtracking/BugTrackDate;)Lcom/ciplnew/bugtracking/profiling/ProfileRecordingState;
+	public abstract fun getProfilerId ()Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public abstract fun isRunning ()Z
+	public abstract fun reevaluateSampling ()V
+	public abstract fun startProfiler (Lcom/ciplnew/bugtracking/ProfileLifecycle;Lcom/ciplnew/bugtracking/TracesSampler;)V
+	public abstract fun stopProfiler (Lcom/ciplnew/bugtracking/ProfileLifecycle;)V
+}
+
+public abstract interface class com/ciplnew/bugtracking/IEnvelopeReader {
+	public abstract fun read (Ljava/io/InputStream;)Lcom/ciplnew/bugtracking/BugTrackEnvelope;
+}
+
+public abstract interface class com/ciplnew/bugtracking/IScope {
+	public abstract fun clearSession ()V
+	public abstract fun getExtras ()Ljava/util/Map;
+	public abstract fun getFingerprint ()Ljava/util/List;
+	public abstract fun getPropagationContext ()Lcom/ciplnew/bugtracking/PropagationContext;
+	public abstract fun getReplayId ()Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public abstract fun getTags ()Ljava/util/Map;
+	public abstract fun setActiveSpan (Lcom/ciplnew/bugtracking/ISpan;)V
+	public abstract fun setPropagationContext (Lcom/ciplnew/bugtracking/PropagationContext;)V
+	public abstract fun setScreen (Ljava/lang/String;)V
+	public abstract fun withSession (Lcom/ciplnew/bugtracking/Scope$IWithSession;)Lcom/ciplnew/bugtracking/Session;
+}
+
+public abstract interface class com/ciplnew/bugtracking/IScopes {
+	public fun captureEnvelope (Lcom/ciplnew/bugtracking/BugTrackEnvelope;)Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public abstract fun captureEnvelope (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Lcom/ciplnew/bugtracking/Hint;)Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public abstract fun getGlobalScope ()Lcom/ciplnew/bugtracking/IScope;
+	public abstract fun getIsolationScope ()Lcom/ciplnew/bugtracking/IScope;
+	public abstract fun getScope ()Lcom/ciplnew/bugtracking/IScope;
+}
+
+public abstract interface class com/ciplnew/bugtracking/IBugTrackExecutorService {
+	public abstract fun close (J)V
+	public abstract fun isClosed ()Z
+	public abstract fun schedule (Ljava/lang/Runnable;J)Ljava/util/concurrent/Future;
+	public abstract fun submit (Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
+	public abstract fun submit (Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
+}
+
+public abstract interface class com/ciplnew/bugtracking/ISerializer {
+	public abstract fun deserialize (Ljava/io/Reader;Ljava/lang/Class;)Ljava/lang/Object;
+	public abstract fun deserializeCollection (Ljava/io/Reader;Ljava/lang/Class;Lcom/ciplnew/bugtracking/JsonDeserializer;)Ljava/lang/Object;
+	public abstract fun deserializeEnvelope (Ljava/io/InputStream;)Lcom/ciplnew/bugtracking/BugTrackEnvelope;
+	public abstract fun serialize (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Ljava/io/OutputStream;)V
+	public abstract fun serialize (Ljava/lang/Object;Ljava/io/Writer;)V
+	public abstract fun serialize (Ljava/util/Map;)Ljava/lang/String;
+}
+
+public abstract interface class com/ciplnew/bugtracking/ISpan {
+	public abstract fun isNoOp ()Z
+}
+
+public final class com/ciplnew/bugtracking/JsonObjectReader : com/ciplnew/bugtracking/ObjectReader {
+	public fun <init> (Ljava/io/Reader;)V
+	public fun beginArray ()V
+	public fun beginObject ()V
+	public fun close ()V
+	public fun endArray ()V
+	public fun endObject ()V
+	public fun hasNext ()Z
+	public fun nextBoolean ()Z
+	public fun nextBooleanOrNull ()Ljava/lang/Boolean;
+	public fun nextDateOrNull (Lcom/ciplnew/bugtracking/ILogger;)Ljava/util/Date;
+	public fun nextDouble ()D
+	public fun nextDoubleOrNull ()Ljava/lang/Double;
+	public fun nextFloat ()F
+	public fun nextFloatOrNull ()Ljava/lang/Float;
+	public fun nextInt ()I
+	public fun nextIntegerOrNull ()Ljava/lang/Integer;
+	public fun nextListOrNull (Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/JsonDeserializer;)Ljava/util/List;
+	public fun nextLong ()J
+	public fun nextLongOrNull ()Ljava/lang/Long;
+	public fun nextMapOfListOrNull (Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/JsonDeserializer;)Ljava/util/Map;
+	public fun nextMapOrNull (Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/JsonDeserializer;)Ljava/util/Map;
+	public fun nextName ()Ljava/lang/String;
+	public fun nextNull ()V
+	public fun nextObjectOrNull ()Ljava/lang/Object;
+	public fun nextOrNull (Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/JsonDeserializer;)Ljava/lang/Object;
+	public fun nextString ()Ljava/lang/String;
+	public fun nextStringOrNull ()Ljava/lang/String;
+	public fun nextTimeZoneOrNull (Lcom/ciplnew/bugtracking/ILogger;)Ljava/util/TimeZone;
+	public fun nextUnknown (Lcom/ciplnew/bugtracking/ILogger;Ljava/util/Map;Ljava/lang/String;)V
+	public fun peek ()Lcom/ciplnew/bugtracking/vendor/gson/stream/JsonToken;
+	public fun setLenient (Z)V
+	public fun skipValue ()V
+}
+
+public final class com/ciplnew/bugtracking/JsonObjectWriter : com/ciplnew/bugtracking/ObjectWriter {
+	public fun <init> (Ljava/io/Writer;I)V
+	public fun beginArray ()Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun beginArray ()Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun beginObject ()Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun beginObject ()Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun endArray ()Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun endArray ()Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun endObject ()Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun endObject ()Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun getIndent ()Ljava/lang/String;
+	public fun jsonValue (Ljava/lang/String;)Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun name (Ljava/lang/String;)Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun name (Ljava/lang/String;)Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun nullValue ()Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun nullValue ()Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun setIndent (Ljava/lang/String;)V
+	public fun setLenient (Z)V
+	public fun value (D)Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun value (D)Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun value (J)Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun value (J)Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun value (Lcom/ciplnew/bugtracking/ILogger;Ljava/lang/Object;)Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun value (Lcom/ciplnew/bugtracking/ILogger;Ljava/lang/Object;)Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun value (Ljava/lang/Boolean;)Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun value (Ljava/lang/Boolean;)Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun value (Ljava/lang/Number;)Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun value (Ljava/lang/Number;)Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun value (Ljava/lang/String;)Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun value (Ljava/lang/String;)Lcom/ciplnew/bugtracking/ObjectWriter;
+	public fun value (Z)Lcom/ciplnew/bugtracking/JsonObjectWriter;
+	public synthetic fun value (Z)Lcom/ciplnew/bugtracking/ObjectWriter;
+}
+
+public abstract interface class com/ciplnew/bugtracking/JsonUnknown {
+	public abstract fun getUnknown ()Ljava/util/Map;
+	public abstract fun setUnknown (Ljava/util/Map;)V
+}
+
+public final class com/ciplnew/bugtracking/NoOpLogger : com/ciplnew/bugtracking/ILogger {
+	public static fun getInstance ()Lcom/ciplnew/bugtracking/NoOpLogger;
+	public fun isEnabled (Lcom/ciplnew/bugtracking/BugTrackLevel;)Z
+	public fun log (Lcom/ciplnew/bugtracking/BugTrackLevel;Ljava/lang/String;)V
+	public fun log (Lcom/ciplnew/bugtracking/BugTrackLevel;Ljava/lang/String;Ljava/lang/Object;)V
+	public fun log (Lcom/ciplnew/bugtracking/BugTrackLevel;Ljava/lang/String;Ljava/lang/Object;Ljava/lang/Object;)V
+	public fun log (Lcom/ciplnew/bugtracking/BugTrackLevel;Ljava/lang/String;Ljava/lang/Throwable;)V
+	public fun log (Lcom/ciplnew/bugtracking/BugTrackLevel;Ljava/lang/String;[Ljava/lang/Object;)V
+	public fun log (Lcom/ciplnew/bugtracking/BugTrackLevel;Ljava/lang/Throwable;Ljava/lang/String;[Ljava/lang/Object;)V
+}
+
+public final class com/ciplnew/bugtracking/PerformanceCollectionData {
+	public fun <init> (J)V
+	public fun getCpuUsagePercentage ()D
+	public fun getTickNanos ()J
+	public fun getUsedHeapMemory ()J
+	public fun getUsedNativeMemory ()J
+	public fun hasCpuUsagePercentage ()Z
+	public fun hasUsedHeapMemory ()Z
+	public fun hasUsedNativeMemory ()Z
+	public fun setCpuUsagePercentage (D)V
+	public fun setUsedHeapMemory (J)V
+	public fun setUsedNativeMemory (J)V
+}
+
+public final class com/ciplnew/bugtracking/PropagationContext {
+	public fun <init> ()V
+	public fun <init> (Lcom/ciplnew/bugtracking/PropagationContext;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/protocol/BugTrackId;Lcom/ciplnew/bugtracking/SpanId;Lcom/ciplnew/bugtracking/SpanId;Lcom/ciplnew/bugtracking/Baggage;Ljava/lang/Boolean;)V
+	public static fun fromExistingTrace (Ljava/lang/String;Ljava/lang/String;Ljava/lang/Double;Ljava/lang/Double;)Lcom/ciplnew/bugtracking/PropagationContext;
+	public static fun fromHeaders (Lcom/ciplnew/bugtracking/ILogger;Ljava/lang/String;Ljava/lang/String;Lcom/ciplnew/bugtracking/BugTrackOptions;)Lcom/ciplnew/bugtracking/PropagationContext;
+	public static fun fromHeaders (Lcom/ciplnew/bugtracking/ILogger;Ljava/lang/String;Ljava/util/List;Lcom/ciplnew/bugtracking/BugTrackOptions;)Lcom/ciplnew/bugtracking/PropagationContext;
+	public static fun fromHeaders (Lcom/ciplnew/bugtracking/BugTrackTraceHeader;Lcom/ciplnew/bugtracking/Baggage;Lcom/ciplnew/bugtracking/SpanId;Lcom/ciplnew/bugtracking/BugTrackOptions;)Lcom/ciplnew/bugtracking/PropagationContext;
+	public fun getBaggage ()Lcom/ciplnew/bugtracking/Baggage;
+	public fun getParentSpanId ()Lcom/ciplnew/bugtracking/SpanId;
+	public fun getSampleRand ()Ljava/lang/Double;
+	public fun getSpanId ()Lcom/ciplnew/bugtracking/SpanId;
+	public fun getTraceId ()Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public fun isSampled ()Ljava/lang/Boolean;
+	public fun setParentSpanId (Lcom/ciplnew/bugtracking/SpanId;)V
+	public fun setSampled (Ljava/lang/Boolean;)V
+	public fun setSpanId (Lcom/ciplnew/bugtracking/SpanId;)V
+	public fun setTraceId (Lcom/ciplnew/bugtracking/protocol/BugTrackId;)V
+	public fun toSpanContext ()Lcom/ciplnew/bugtracking/SpanContext;
+	public fun traceContext ()Lcom/ciplnew/bugtracking/TraceContext;
+}
+
+public abstract interface class com/ciplnew/bugtracking/ReplayBreadcrumbConverter {
+	public abstract fun convert (Lcom/ciplnew/bugtracking/Breadcrumb;)Lcom/ciplnew/bugtracking/rrweb/RRWebEvent;
+}
+
+public abstract interface class com/ciplnew/bugtracking/ReplayController : com/ciplnew/bugtracking/IReplayApi {
+	public abstract fun captureReplay (Ljava/lang/Boolean;)Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public abstract fun getBreadcrumbConverter ()Lcom/ciplnew/bugtracking/ReplayBreadcrumbConverter;
+	public abstract fun getReplayId ()Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public abstract fun isDebugMaskingOverlayEnabled ()Z
+	public abstract fun isRecording ()Z
+	public abstract fun onAppBackgrounded ()V
+	public abstract fun onAppForegrounded (Z)V
+	public abstract fun onAppSessionEnded ()V
+	public abstract fun registerSegmentName (Ljava/lang/String;)V
+	public abstract fun registerTraceId (Lcom/ciplnew/bugtracking/protocol/BugTrackId;)V
+	public abstract fun setBreadcrumbConverter (Lcom/ciplnew/bugtracking/ReplayBreadcrumbConverter;)V
+}
+
+public final class com/ciplnew/bugtracking/Scope : com/ciplnew/bugtracking/IScope {
+	public fun <init> (Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+}
+
+public abstract interface class com/ciplnew/bugtracking/Scope$IWithSession {
+	public abstract fun accept (Lcom/ciplnew/bugtracking/Session;)V
+}
+
+public final class com/ciplnew/bugtracking/Scopes : com/ciplnew/bugtracking/IScopes {
+	public fun <init> (Lcom/ciplnew/bugtracking/IScope;Lcom/ciplnew/bugtracking/IScope;Lcom/ciplnew/bugtracking/IScope;Ljava/lang/String;)V
+	public fun captureEnvelope (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Lcom/ciplnew/bugtracking/Hint;)Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+}
+
+public final class com/ciplnew/bugtracking/ScopesAdapter : com/ciplnew/bugtracking/IScopes {
+	public fun captureEnvelope (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Lcom/ciplnew/bugtracking/Hint;)Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public fun getGlobalScope ()Lcom/ciplnew/bugtracking/IScope;
+	public fun getIsolationScope ()Lcom/ciplnew/bugtracking/IScope;
+	public fun getScope ()Lcom/ciplnew/bugtracking/IScope;
+}
+
+public final class com/ciplnew/bugtracking/BugTrack {
+	public static fun getCurrentHub ()Lcom/ciplnew/bugtracking/IHub;
+	public static fun getCurrentScopes ()Lcom/ciplnew/bugtracking/IScopes;
+}
+
+public abstract class com/ciplnew/bugtracking/BugTrackBaseEvent {
+	public fun getTags ()Ljava/util/Map;
+}
+
+public abstract interface class com/ciplnew/bugtracking/BugTrackDateProvider {
+	public abstract fun now ()Lcom/ciplnew/bugtracking/BugTrackDate;
+}
+
+public final class com/ciplnew/bugtracking/BugTrackEnvelope {
+	public fun <init> (Lcom/ciplnew/bugtracking/BugTrackEnvelopeHeader;Ljava/lang/Iterable;)V
+	public fun getHeader ()Lcom/ciplnew/bugtracking/BugTrackEnvelopeHeader;
+	public fun getItems ()Ljava/lang/Iterable;
+}
+
+public final class com/ciplnew/bugtracking/BugTrackEnvelopeHeader : com/ciplnew/bugtracking/JsonSerializable, com/ciplnew/bugtracking/JsonUnknown {
+	public fun <init> ()V
+	public fun <init> (Lcom/ciplnew/bugtracking/protocol/BugTrackId;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/protocol/BugTrackId;Lcom/ciplnew/bugtracking/protocol/SdkVersion;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/protocol/BugTrackId;Lcom/ciplnew/bugtracking/protocol/SdkVersion;Lcom/ciplnew/bugtracking/TraceContext;)V
+	public fun getEventId ()Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public fun getSdkVersion ()Lcom/ciplnew/bugtracking/protocol/SdkVersion;
+	public fun getSentAt ()Ljava/util/Date;
+	public fun getTraceContext ()Lcom/ciplnew/bugtracking/TraceContext;
+	public fun getUnknown ()Ljava/util/Map;
+	public fun serialize (Lcom/ciplnew/bugtracking/ObjectWriter;Lcom/ciplnew/bugtracking/ILogger;)V
+	public fun setSentAt (Ljava/util/Date;)V
+	public fun setUnknown (Ljava/util/Map;)V
+}
+
+public final class com/ciplnew/bugtracking/BugTrackEnvelopeItem {
+	public static fun fromAttachment (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/Attachment;J)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromCheckIn (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/CheckIn;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromClientReport (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/clientreport/ClientReport;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromEvent (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/BugTrackBaseEvent;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromLogs (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/BugTrackLogEvents;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromMetrics (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/BugTrackMetricsEvents;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromPerfettoProfileChunk (Lcom/ciplnew/bugtracking/ProfileChunk;Lcom/ciplnew/bugtracking/ISerializer;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromProfileChunk (Lcom/ciplnew/bugtracking/ProfileChunk;Lcom/ciplnew/bugtracking/ISerializer;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromProfileChunk (Lcom/ciplnew/bugtracking/ProfileChunk;Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/IProfileConverter;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromProfilingTrace (Lcom/ciplnew/bugtracking/ProfilingTraceData;JLcom/ciplnew/bugtracking/ISerializer;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromReplay (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/BugTrackReplayEvent;Lcom/ciplnew/bugtracking/ReplayRecording;Z)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromSession (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/Session;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public static fun fromUserFeedback (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/UserFeedback;)Lcom/ciplnew/bugtracking/BugTrackEnvelopeItem;
+	public fun getClientReport (Lcom/ciplnew/bugtracking/ISerializer;)Lcom/ciplnew/bugtracking/clientreport/ClientReport;
+	public fun getData ()[B
+	public fun getEvent (Lcom/ciplnew/bugtracking/ISerializer;)Lcom/ciplnew/bugtracking/BugTrackEvent;
+	public fun getHeader ()Lcom/ciplnew/bugtracking/BugTrackEnvelopeItemHeader;
+	public fun getLogs (Lcom/ciplnew/bugtracking/ISerializer;)Lcom/ciplnew/bugtracking/BugTrackLogEvents;
+	public fun getMetrics (Lcom/ciplnew/bugtracking/ISerializer;)Lcom/ciplnew/bugtracking/BugTrackMetricsEvents;
+	public fun getTransaction (Lcom/ciplnew/bugtracking/ISerializer;)Lcom/ciplnew/bugtracking/protocol/BugTrackTransaction;
+}
+
+public final class com/ciplnew/bugtracking/BugTrackEvent$Deserializer : com/ciplnew/bugtracking/JsonDeserializer {
+	public fun <init> ()V
+	public fun deserialize (Lcom/ciplnew/bugtracking/ObjectReader;Lcom/ciplnew/bugtracking/ILogger;)Lcom/ciplnew/bugtracking/BugTrackEvent;
+	public synthetic fun deserialize (Lcom/ciplnew/bugtracking/ObjectReader;Lcom/ciplnew/bugtracking/ILogger;)Ljava/lang/Object;
+}
+
+public final class com/ciplnew/bugtracking/BugTrackExecutorService : com/ciplnew/bugtracking/IBugTrackExecutorService {
+	public fun <init> ()V
+	public fun <init> (Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun close (J)V
+	public fun isClosed ()Z
+	public static fun isBugTrackExecutorThread ()Z
+	public fun schedule (Ljava/lang/Runnable;J)Ljava/util/concurrent/Future;
+	public fun submit (Ljava/lang/Runnable;)Ljava/util/concurrent/Future;
+	public fun submit (Ljava/util/concurrent/Callable;)Ljava/util/concurrent/Future;
+}
+
+public final class com/ciplnew/bugtracking/BugTrackLevel : java/lang/Enum, com/ciplnew/bugtracking/JsonSerializable {
+	public static final field DEBUG Lcom/ciplnew/bugtracking/BugTrackLevel;
+	public static final field ERROR Lcom/ciplnew/bugtracking/BugTrackLevel;
+	public static final field FATAL Lcom/ciplnew/bugtracking/BugTrackLevel;
+	public static final field INFO Lcom/ciplnew/bugtracking/BugTrackLevel;
+	public static final field WARNING Lcom/ciplnew/bugtracking/BugTrackLevel;
+	public fun serialize (Lcom/ciplnew/bugtracking/ObjectWriter;Lcom/ciplnew/bugtracking/ILogger;)V
+	public static fun valueOf (Ljava/lang/String;)Lcom/ciplnew/bugtracking/BugTrackLevel;
+	public static fun values ()[Lcom/ciplnew/bugtracking/BugTrackLevel;
+}
+
+public final class com/ciplnew/bugtracking/BugTrackLogLevel : java/lang/Enum, com/ciplnew/bugtracking/JsonSerializable {
+	public static final field DEBUG Lcom/ciplnew/bugtracking/BugTrackLogLevel;
+	public static final field ERROR Lcom/ciplnew/bugtracking/BugTrackLogLevel;
+	public static final field FATAL Lcom/ciplnew/bugtracking/BugTrackLogLevel;
+	public static final field INFO Lcom/ciplnew/bugtracking/BugTrackLogLevel;
+	public static final field TRACE Lcom/ciplnew/bugtracking/BugTrackLogLevel;
+	public static final field WARN Lcom/ciplnew/bugtracking/BugTrackLogLevel;
+	public fun getSeverityNumber ()I
+	public fun serialize (Lcom/ciplnew/bugtracking/ObjectWriter;Lcom/ciplnew/bugtracking/ILogger;)V
+	public static fun valueOf (Ljava/lang/String;)Lcom/ciplnew/bugtracking/BugTrackLogLevel;
+	public static fun values ()[Lcom/ciplnew/bugtracking/BugTrackLogLevel;
+}
+
+public abstract class com/ciplnew/bugtracking/BugTrackMaskingOptions {
+	public fun setMaskViewContainerClass (Ljava/lang/String;)V
+	public fun setUnmaskViewContainerClass (Ljava/lang/String;)V
+}
+
+public class com/ciplnew/bugtracking/BugTrackOptions : com/ciplnew/bugtracking/transport/RateLimiterConfig {
+	public fun getCacheDirPath ()Ljava/lang/String;
+	public fun getCompositePerformanceCollector ()Lcom/ciplnew/bugtracking/CompositePerformanceCollector;
+	public fun getConnectionStatusProvider ()Lcom/ciplnew/bugtracking/IConnectionStatusProvider;
+	public fun getContinuousProfiler ()Lcom/ciplnew/bugtracking/IContinuousProfiler;
+	public fun getEnvelopeDiskCache ()Lcom/ciplnew/bugtracking/cache/IEnvelopeCache;
+	public fun getEnvelopeReader ()Lcom/ciplnew/bugtracking/IEnvelopeReader;
+	public fun getMonotonicTicker ()Lcom/ciplnew/bugtracking/time/MonotonicTicker;
+	public fun getOutboxPath ()Ljava/lang/String;
+	public fun getReplayController ()Lcom/ciplnew/bugtracking/ReplayController;
+	public fun getSerializer ()Lcom/ciplnew/bugtracking/ISerializer;
+	public fun setConnectionStatusProvider (Lcom/ciplnew/bugtracking/IConnectionStatusProvider;)V
+	public fun setReplayController (Lcom/ciplnew/bugtracking/ReplayController;)V
+	public fun setSdkVersion (Lcom/ciplnew/bugtracking/protocol/SdkVersion;)V
+}
+
+public final class com/ciplnew/bugtracking/BugTrackReplayOptions : com/ciplnew/bugtracking/BugTrackMaskingOptions {
+	public fun <init> (ZLcom/ciplnew/bugtracking/protocol/SdkVersion;)V
+	public fun setSdkVersion (Lcom/ciplnew/bugtracking/protocol/SdkVersion;)V
+	public fun setTrackConfiguration (Z)V
+}
+
+public class com/ciplnew/bugtracking/SpanContext : com/ciplnew/bugtracking/JsonSerializable, com/ciplnew/bugtracking/JsonUnknown {
+	public fun getParentSpanId ()Lcom/ciplnew/bugtracking/SpanId;
+}
+
+public abstract interface class com/ciplnew/bugtracking/SpanDataConvention {
+	public static final field BLOCKED_MAIN_THREAD_KEY Ljava/lang/String;
+	public static final field CACHE_HIT Ljava/lang/String;
+	public static final field CACHE_KEY Ljava/lang/String;
+	public static final field CACHE_OPERATION Ljava/lang/String;
+	public static final field CACHE_WRITE Ljava/lang/String;
+	public static final field CALL_STACK_KEY Ljava/lang/String;
+	public static final field CONTRIBUTES_TTFD Ljava/lang/String;
+	public static final field CONTRIBUTES_TTID Ljava/lang/String;
+	public static final field DB_NAME_KEY Ljava/lang/String;
+	public static final field DB_SYSTEM_KEY Ljava/lang/String;
+	public static final field FRAMES_DELAY Ljava/lang/String;
+	public static final field FRAMES_FROZEN Ljava/lang/String;
+	public static final field FRAMES_SLOW Ljava/lang/String;
+	public static final field FRAMES_TOTAL Ljava/lang/String;
+	public static final field HTTP_END_TIMESTAMP Ljava/lang/String;
+	public static final field HTTP_FRAGMENT_KEY Ljava/lang/String;
+	public static final field HTTP_METHOD_KEY Ljava/lang/String;
+	public static final field HTTP_QUERY_KEY Ljava/lang/String;
+	public static final field HTTP_RESPONSE_CONTENT_LENGTH_KEY Ljava/lang/String;
+	public static final field HTTP_START_TIMESTAMP Ljava/lang/String;
+	public static final field HTTP_STATUS_CODE_KEY Ljava/lang/String;
+	public static final field MESSAGING_DESTINATION_NAME Ljava/lang/String;
+	public static final field MESSAGING_MESSAGE_BODY_SIZE Ljava/lang/String;
+	public static final field MESSAGING_MESSAGE_ENVELOPE_SIZE Ljava/lang/String;
+	public static final field MESSAGING_MESSAGE_ID Ljava/lang/String;
+	public static final field MESSAGING_MESSAGE_RECEIVE_LATENCY Ljava/lang/String;
+	public static final field MESSAGING_MESSAGE_RETRY_COUNT Ljava/lang/String;
+	public static final field MESSAGING_OPERATION_TYPE Ljava/lang/String;
+	public static final field MESSAGING_SYSTEM Ljava/lang/String;
+	public static final field PROFILER_ID Ljava/lang/String;
+	public static final field THREAD_ID Ljava/lang/String;
+	public static final field THREAD_NAME Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/TransactionContext : com/ciplnew/bugtracking/SpanContext {
+	public fun <init> (Lcom/ciplnew/bugtracking/protocol/BugTrackId;Lcom/ciplnew/bugtracking/SpanId;Lcom/ciplnew/bugtracking/SpanId;Lcom/ciplnew/bugtracking/TracesSamplingDecision;Lcom/ciplnew/bugtracking/Baggage;)V
+}
+
+public final class com/ciplnew/bugtracking/TypeCheckHint {
+	public static final field BUGTRACK_REPLAY_NETWORK_DETAILS Ljava/lang/String;
+}
+
+public class com/ciplnew/bugtracking/UncaughtExceptionHandlerIntegration$UncaughtExceptionHint : com/ciplnew/bugtracking/hints/BlockingFlushHint, com/ciplnew/bugtracking/hints/SessionEnd, com/ciplnew/bugtracking/hints/TransactionEnd {
+	public fun <init> (JLcom/ciplnew/bugtracking/ILogger;)V
+	public fun isFlushable (Lcom/ciplnew/bugtracking/protocol/BugTrackId;)Z
+	public fun setFlushable (Lcom/ciplnew/bugtracking/protocol/BugTrackId;)V
+}
+
+public class com/ciplnew/bugtracking/cache/EnvelopeCache : com/ciplnew/bugtracking/cache/IEnvelopeCache {
+	public static final field CRASH_MARKER_FILE Ljava/lang/String;
+	public static final field NATIVE_CRASH_MARKER_FILE Ljava/lang/String;
+	public static final field PREFIX_CRASH_ENVELOPE_FILE Ljava/lang/String;
+	public static final field PREFIX_CURRENT_SESSION_FILE Ljava/lang/String;
+	public static final field PREFIX_PREVIOUS_SESSION_FILE Ljava/lang/String;
+	public static final field STARTUP_CRASH_MARKER_FILE Ljava/lang/String;
+	public static final field SUFFIX_ENVELOPE_FILE Ljava/lang/String;
+	protected static final field UTF_8 Ljava/nio/charset/Charset;
+	protected final field cacheLock Lcom/ciplnew/bugtracking/util/AutoClosableReentrantLock;
+	protected final field sessionLock Lcom/ciplnew/bugtracking/util/AutoClosableReentrantLock;
+	public fun <init> (Lcom/ciplnew/bugtracking/BugTrackOptions;Ljava/lang/String;I)V
+	public static fun create (Lcom/ciplnew/bugtracking/BugTrackOptions;)Lcom/ciplnew/bugtracking/cache/IEnvelopeCache;
+	public fun discard (Lcom/ciplnew/bugtracking/BugTrackEnvelope;)V
+	public fun flushPreviousSession ()V
+	public static fun getCurrentSessionFile (Ljava/lang/String;)Ljava/io/File;
+	public static fun getPreviousSessionFile (Ljava/lang/String;)Ljava/io/File;
+	protected static fun isCrashEventEnvelope (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Lcom/ciplnew/bugtracking/Hint;)Z
+	public fun iterator ()Ljava/util/Iterator;
+	public fun movePreviousSession (Ljava/io/File;Ljava/io/File;)V
+	public fun persistCurrentSession (Lcom/ciplnew/bugtracking/Session;)V
+	public fun store (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Lcom/ciplnew/bugtracking/Hint;)V
+	public fun storeEnvelope (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Lcom/ciplnew/bugtracking/Hint;)Z
+	public fun waitPreviousSessionFlush ()Z
+}
+
+public abstract interface class com/ciplnew/bugtracking/cache/IEnvelopeCache : java/lang/Iterable {
+	public fun storeEnvelope (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Lcom/ciplnew/bugtracking/Hint;)Z
+}
+
+public final class com/ciplnew/bugtracking/cache/PersistingOptionsObserver : com/ciplnew/bugtracking/IOptionsObserver {
+	public static final field DIST_FILENAME Ljava/lang/String;
+	public static final field ENVIRONMENT_FILENAME Ljava/lang/String;
+	public static final field OPTIONS_CACHE Ljava/lang/String;
+	public static final field RELEASE_FILENAME Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/cache/PersistingScopeObserver : com/ciplnew/bugtracking/ScopeObserverAdapter {
+	public static final field SCOPE_CACHE Ljava/lang/String;
+	public static final field TRACE_FILENAME Ljava/lang/String;
+	public static final field USER_FILENAME Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/exception/ExceptionMechanismException : java/lang/RuntimeException {
+	public fun <init> (Lcom/ciplnew/bugtracking/protocol/Mechanism;Ljava/lang/Throwable;Ljava/lang/Thread;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/protocol/Mechanism;Ljava/lang/Throwable;Ljava/lang/Thread;Z)V
+	public fun getExceptionMechanism ()Lcom/ciplnew/bugtracking/protocol/Mechanism;
+	public fun getThread ()Ljava/lang/Thread;
+	public fun getThrowable ()Ljava/lang/Throwable;
+	public fun isSnapshot ()Z
+}
+
+public final class com/ciplnew/bugtracking/profilemeasurements/ProfileMeasurement : com/ciplnew/bugtracking/JsonSerializable, com/ciplnew/bugtracking/JsonUnknown {
+	public static final field ID_CPU_USAGE Ljava/lang/String;
+	public static final field ID_FROZEN_FRAME_RENDERS Ljava/lang/String;
+	public static final field ID_MEMORY_FOOTPRINT Ljava/lang/String;
+	public static final field ID_MEMORY_NATIVE_FOOTPRINT Ljava/lang/String;
+	public static final field ID_SCREEN_FRAME_RATES Ljava/lang/String;
+	public static final field ID_SLOW_FRAME_RENDERS Ljava/lang/String;
+	public static final field ID_UNKNOWN Ljava/lang/String;
+	public static final field UNIT_BYTES Ljava/lang/String;
+	public static final field UNIT_HZ Ljava/lang/String;
+	public static final field UNIT_NANOSECONDS Ljava/lang/String;
+	public static final field UNIT_PERCENT Ljava/lang/String;
+	public static final field UNIT_UNKNOWN Ljava/lang/String;
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/String;Ljava/util/Collection;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getUnit ()Ljava/lang/String;
+	public fun getUnknown ()Ljava/util/Map;
+	public fun getValues ()Ljava/util/Collection;
+	public fun hashCode ()I
+	public fun serialize (Lcom/ciplnew/bugtracking/ObjectWriter;Lcom/ciplnew/bugtracking/ILogger;)V
+	public fun setUnit (Ljava/lang/String;)V
+	public fun setUnknown (Ljava/util/Map;)V
+	public fun setValues (Ljava/util/Collection;)V
+}
+
+public final class com/ciplnew/bugtracking/profilemeasurements/ProfileMeasurementValue : com/ciplnew/bugtracking/JsonSerializable, com/ciplnew/bugtracking/JsonUnknown {
+	public fun <init> ()V
+	public fun <init> (Ljava/lang/Long;Ljava/lang/Number;J)V
+	public fun equals (Ljava/lang/Object;)Z
+	public fun getRelativeStartNs ()Ljava/lang/String;
+	public fun getTimestamp ()D
+	public fun getUnknown ()Ljava/util/Map;
+	public fun getValue ()D
+	public fun hashCode ()I
+	public fun serialize (Lcom/ciplnew/bugtracking/ObjectWriter;Lcom/ciplnew/bugtracking/ILogger;)V
+	public fun setUnknown (Ljava/util/Map;)V
+}
+
+public final class com/ciplnew/bugtracking/protocol/TransactionNameSource : java/lang/Enum {
+	public static final field COMPONENT Lcom/ciplnew/bugtracking/protocol/TransactionNameSource;
+	public static final field CUSTOM Lcom/ciplnew/bugtracking/protocol/TransactionNameSource;
+	public static final field ROUTE Lcom/ciplnew/bugtracking/protocol/TransactionNameSource;
+	public static final field TASK Lcom/ciplnew/bugtracking/protocol/TransactionNameSource;
+	public static final field URL Lcom/ciplnew/bugtracking/protocol/TransactionNameSource;
+	public static final field VIEW Lcom/ciplnew/bugtracking/protocol/TransactionNameSource;
+	public fun apiName ()Ljava/lang/String;
+	public static fun valueOf (Ljava/lang/String;)Lcom/ciplnew/bugtracking/protocol/TransactionNameSource;
+	public static fun values ()[Lcom/ciplnew/bugtracking/protocol/TransactionNameSource;
+}
+
+public final class com/ciplnew/bugtracking/protocol/User$Deserializer : com/ciplnew/bugtracking/JsonDeserializer {
+	public fun <init> ()V
+	public fun deserialize (Lcom/ciplnew/bugtracking/ObjectReader;Lcom/ciplnew/bugtracking/ILogger;)Lcom/ciplnew/bugtracking/protocol/User;
+	public synthetic fun deserialize (Lcom/ciplnew/bugtracking/ObjectReader;Lcom/ciplnew/bugtracking/ILogger;)Ljava/lang/Object;
+}
+
+public abstract interface class com/ciplnew/bugtracking/time/MonotonicTicker {
+	public abstract fun tickNanos ()J
+}
+
+public final class com/ciplnew/bugtracking/transport/CurrentDateProvider : com/ciplnew/bugtracking/transport/ICurrentDateProvider {
+	public final fun getCurrentTimeMillis ()J
+	public static fun getInstance ()Lcom/ciplnew/bugtracking/transport/ICurrentDateProvider;
+}
+
+public abstract interface class com/ciplnew/bugtracking/transport/ICurrentDateProvider {
+	public abstract fun getCurrentTimeMillis ()J
+}
+
+public final class com/ciplnew/bugtracking/transport/NoOpEnvelopeCache : com/ciplnew/bugtracking/cache/IEnvelopeCache {
+	public fun <init> ()V
+	public fun discard (Lcom/ciplnew/bugtracking/BugTrackEnvelope;)V
+	public static fun getInstance ()Lcom/ciplnew/bugtracking/transport/NoOpEnvelopeCache;
+	public fun iterator ()Ljava/util/Iterator;
+	public fun store (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Lcom/ciplnew/bugtracking/Hint;)V
+	public fun storeEnvelope (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Lcom/ciplnew/bugtracking/Hint;)Z
+}
+
+public final class com/ciplnew/bugtracking/util/DebugMetaPropertiesApplier {
+	public static field DEBUG_META_PROPERTIES_FILENAME Ljava/lang/String;
+	public fun <init> ()V
+	public static fun apply (Lcom/ciplnew/bugtracking/BugTrackOptions;Ljava/util/List;)V
+	public static fun applyToOptions (Lcom/ciplnew/bugtracking/BugTrackOptions;Ljava/util/List;)V
+	public static fun getBuildTool (Ljava/util/Properties;)Ljava/lang/String;
+	public static fun getBuildToolVersion (Ljava/util/Properties;)Ljava/lang/String;
+	public static fun getProguardUuid (Ljava/util/Properties;)Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/util/FileUtils {
+	public fun <init> ()V
+	public static fun createDirectory (Ljava/io/File;)Z
+	public static fun deleteRecursively (Ljava/io/File;)Z
+	public static fun inputStreamToByteArray (Ljava/io/InputStream;J)[B
+	public static fun readBytesFromFile (Ljava/lang/String;J)[B
+	public static fun readText (Ljava/io/File;)Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/util/HintUtils {
+	public static fun createWithTypeCheckHint (Ljava/lang/Object;)Lcom/ciplnew/bugtracking/Hint;
+	public static fun getEventDropReason (Lcom/ciplnew/bugtracking/Hint;)Lcom/ciplnew/bugtracking/hints/EventDropReason;
+	public static fun getBugTrackSdkHint (Lcom/ciplnew/bugtracking/Hint;)Ljava/lang/Object;
+	public static fun hasType (Lcom/ciplnew/bugtracking/Hint;Ljava/lang/Class;)Z
+	public static fun isCaptureFailed (Lcom/ciplnew/bugtracking/Hint;)Z
+	public static fun isFromHybridSdk (Lcom/ciplnew/bugtracking/Hint;)Z
+	public static fun runIfDoesNotHaveType (Lcom/ciplnew/bugtracking/Hint;Ljava/lang/Class;Lcom/ciplnew/bugtracking/util/HintUtils$BugTrackNullableConsumer;)V
+	public static fun runIfHasType (Lcom/ciplnew/bugtracking/Hint;Ljava/lang/Class;Lcom/ciplnew/bugtracking/util/HintUtils$BugTrackConsumer;)V
+	public static fun runIfHasType (Lcom/ciplnew/bugtracking/Hint;Ljava/lang/Class;Lcom/ciplnew/bugtracking/util/HintUtils$BugTrackConsumer;Lcom/ciplnew/bugtracking/util/HintUtils$BugTrackHintFallback;)V
+	public static fun runIfHasTypeLogIfNot (Lcom/ciplnew/bugtracking/Hint;Ljava/lang/Class;Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/util/HintUtils$BugTrackConsumer;)V
+	public static fun setCaptureFailed (Lcom/ciplnew/bugtracking/Hint;)V
+	public static fun setEventDropReason (Lcom/ciplnew/bugtracking/Hint;Lcom/ciplnew/bugtracking/hints/EventDropReason;)V
+	public static fun setIsFromHybridSdk (Lcom/ciplnew/bugtracking/Hint;Ljava/lang/String;)V
+	public static fun setTypeCheckHint (Lcom/ciplnew/bugtracking/Hint;Ljava/lang/Object;)V
+	public static fun shouldApplyScopeData (Lcom/ciplnew/bugtracking/Hint;)Z
+}
+
+public final class com/ciplnew/bugtracking/util/JsonSerializationUtils {
+	public fun <init> ()V
+	public static fun atomicIntegerArrayToList (Ljava/util/concurrent/atomic/AtomicIntegerArray;)Ljava/util/List;
+	public static fun byteSizeOf (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/JsonSerializable;)J
+	public static fun bytesFrom (Lcom/ciplnew/bugtracking/ISerializer;Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/JsonSerializable;)[B
+	public static fun calendarToMap (Ljava/util/Calendar;)Ljava/util/Map;
+}
+
+public class com/ciplnew/bugtracking/util/LoadClass {
+	public fun <init> ()V
+	public fun isClassAvailable (Ljava/lang/String;Lcom/ciplnew/bugtracking/ILogger;)Z
+	public fun isClassAvailable (Ljava/lang/String;Lcom/ciplnew/bugtracking/BugTrackOptions;)Z
+	public fun isClassAvailableLazy (Ljava/lang/String;Lcom/ciplnew/bugtracking/ILogger;)Lcom/ciplnew/bugtracking/util/LazyEvaluator;
+	public fun isClassAvailableLazy (Ljava/lang/String;Lcom/ciplnew/bugtracking/BugTrackOptions;)Lcom/ciplnew/bugtracking/util/LazyEvaluator;
+	public fun loadClass (Ljava/lang/String;Lcom/ciplnew/bugtracking/ILogger;)Ljava/lang/Class;
+}
+
+public final class com/ciplnew/bugtracking/util/MapObjectReader : com/ciplnew/bugtracking/ObjectReader {
+	public fun <init> (Ljava/util/Map;)V
+	public fun beginArray ()V
+	public fun beginObject ()V
+	public fun close ()V
+	public fun endArray ()V
+	public fun endObject ()V
+	public fun hasNext ()Z
+	public fun nextBoolean ()Z
+	public fun nextBooleanOrNull ()Ljava/lang/Boolean;
+	public fun nextDateOrNull (Lcom/ciplnew/bugtracking/ILogger;)Ljava/util/Date;
+	public fun nextDouble ()D
+	public fun nextDoubleOrNull ()Ljava/lang/Double;
+	public fun nextFloat ()F
+	public fun nextFloatOrNull ()Ljava/lang/Float;
+	public fun nextInt ()I
+	public fun nextIntegerOrNull ()Ljava/lang/Integer;
+	public fun nextListOrNull (Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/JsonDeserializer;)Ljava/util/List;
+	public fun nextLong ()J
+	public fun nextLongOrNull ()Ljava/lang/Long;
+	public fun nextMapOfListOrNull (Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/JsonDeserializer;)Ljava/util/Map;
+	public fun nextMapOrNull (Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/JsonDeserializer;)Ljava/util/Map;
+	public fun nextName ()Ljava/lang/String;
+	public fun nextNull ()V
+	public fun nextObjectOrNull ()Ljava/lang/Object;
+	public fun nextOrNull (Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/JsonDeserializer;)Ljava/lang/Object;
+	public fun nextString ()Ljava/lang/String;
+	public fun nextStringOrNull ()Ljava/lang/String;
+	public fun nextTimeZoneOrNull (Lcom/ciplnew/bugtracking/ILogger;)Ljava/util/TimeZone;
+	public fun nextUnknown (Lcom/ciplnew/bugtracking/ILogger;Ljava/util/Map;Ljava/lang/String;)V
+	public fun peek ()Lcom/ciplnew/bugtracking/vendor/gson/stream/JsonToken;
+	public fun setLenient (Z)V
+	public fun skipValue ()V
+}
+
+public final class com/ciplnew/bugtracking/util/TracingUtils {
+	public fun <init> ()V
+	public static fun ensureBaggage (Lcom/ciplnew/bugtracking/Baggage;Lcom/ciplnew/bugtracking/TracesSamplingDecision;)Lcom/ciplnew/bugtracking/Baggage;
+	public static fun ensureBaggage (Lcom/ciplnew/bugtracking/Baggage;Ljava/lang/Boolean;Ljava/lang/Double;Ljava/lang/Double;)Lcom/ciplnew/bugtracking/Baggage;
+	public static fun isIgnored (Ljava/util/List;Ljava/lang/String;)Z
+	public static fun maybeUpdateBaggage (Lcom/ciplnew/bugtracking/IScope;Lcom/ciplnew/bugtracking/BugTrackOptions;)Lcom/ciplnew/bugtracking/PropagationContext;
+	public static fun setTrace (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/PropagationContext;)V
+	public static fun shouldContinueTrace (Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/Baggage;)Z
+	public static fun startNewTrace (Lcom/ciplnew/bugtracking/IScopes;)V
+	public static fun trace (Lcom/ciplnew/bugtracking/IScopes;Ljava/util/List;Lcom/ciplnew/bugtracking/ISpan;)Lcom/ciplnew/bugtracking/util/TracingUtils$TracingHeaders;
+	public static fun traceIfAllowed (Lcom/ciplnew/bugtracking/IScopes;Ljava/lang/String;Ljava/util/List;Lcom/ciplnew/bugtracking/ISpan;)Lcom/ciplnew/bugtracking/util/TracingUtils$TracingHeaders;
+}
+
+public final class com/ciplnew/bugtracking/util/network/NetworkBody {
+	public fun <init> (Ljava/lang/Object;)V
+	public fun <init> (Ljava/lang/Object;Ljava/util/List;)V
+	public fun getBody ()Ljava/lang/Object;
+	public fun getWarnings ()Ljava/util/List;
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/util/network/NetworkRequestData {
+	public fun <init> (Ljava/lang/String;)V
+	public fun getMethod ()Ljava/lang/String;
+	public fun getRequest ()Lcom/ciplnew/bugtracking/util/network/ReplayNetworkRequestOrResponse;
+	public fun getRequestBodySize ()Ljava/lang/Long;
+	public fun getResponse ()Lcom/ciplnew/bugtracking/util/network/ReplayNetworkRequestOrResponse;
+	public fun getResponseBodySize ()Ljava/lang/Long;
+	public fun getStatusCode ()Ljava/lang/Integer;
+	public fun setRequestDetails (Lcom/ciplnew/bugtracking/util/network/ReplayNetworkRequestOrResponse;)V
+	public fun setResponseDetails (Lcom/ciplnew/bugtracking/util/network/ReplayNetworkRequestOrResponse;)V
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/util/network/ReplayNetworkRequestOrResponse {
+	public fun <init> (Ljava/lang/Integer;Ljava/lang/Long;Lcom/ciplnew/bugtracking/util/network/NetworkBody;Ljava/util/Map;)V
+	public fun <init> (Ljava/lang/Long;Lcom/ciplnew/bugtracking/util/network/NetworkBody;Ljava/util/Map;)V
+	public fun getBody ()Lcom/ciplnew/bugtracking/util/network/NetworkBody;
+	public fun getHeaders ()Ljava/util/Map;
+	public fun getSize ()Ljava/lang/Long;
+	public fun getStatusCode ()Ljava/lang/Integer;
+	public fun toString ()Ljava/lang/String;
+}
+
+public class com/ciplnew/bugtracking/vendor/Base64 {
+	public static final field CRLF I
+	public static final field DEFAULT I
+	public static final field NO_CLOSE I
+	public static final field NO_PADDING I
+	public static final field NO_WRAP I
+	public static final field URL_SAFE I
+	public static fun decode (Ljava/lang/String;I)[B
+	public static fun decode ([BI)[B
+	public static fun decode ([BIII)[B
+	public static fun encode ([BI)[B
+	public static fun encode ([BIII)[B
+	public static fun encodeToString ([BI)Ljava/lang/String;
+	public static fun encodeToString ([BIII)Ljava/lang/String;
+}
+

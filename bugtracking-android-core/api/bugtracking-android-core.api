@@ -1,0 +1,423 @@
+public final class com/ciplnew/bugtracking/android/core/ActivityBreadcrumbsIntegration : android/app/Application$ActivityLifecycleCallbacks, com/ciplnew/bugtracking/Integration, java/io/Closeable {
+	public fun <init> (Landroid/app/Application;)V
+	public fun close ()V
+	public fun onActivityCreated (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityDestroyed (Landroid/app/Activity;)V
+	public fun onActivityPaused (Landroid/app/Activity;)V
+	public fun onActivityResumed (Landroid/app/Activity;)V
+	public fun onActivitySaveInstanceState (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityStarted (Landroid/app/Activity;)V
+	public fun onActivityStopped (Landroid/app/Activity;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/ActivityFramesTracker {
+	public fun <init> (Lcom/ciplnew/bugtracking/util/LoadClass;Lcom/ciplnew/bugtracking/android/core/BugTrackAndroidOptions;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/util/LoadClass;Lcom/ciplnew/bugtracking/android/core/BugTrackAndroidOptions;Lcom/ciplnew/bugtracking/android/core/MainLooperHandler;)V
+	public fun addActivity (Landroid/app/Activity;)V
+	public fun isFrameMetricsAggregatorAvailable ()Z
+	public fun setMetrics (Landroid/app/Activity;Lcom/ciplnew/bugtracking/protocol/BugTrackId;)V
+	public fun stop ()V
+	public fun takeMetrics (Lcom/ciplnew/bugtracking/protocol/BugTrackId;)Ljava/util/Map;
+}
+
+public final class com/ciplnew/bugtracking/android/core/ActivityLifecycleIntegration : android/app/Application$ActivityLifecycleCallbacks, com/ciplnew/bugtracking/internal/InternalIntegration, java/io/Closeable {
+	public fun <init> (Landroid/app/Application;Lcom/ciplnew/bugtracking/android/core/BuildInfoProvider;Lcom/ciplnew/bugtracking/android/core/ActivityFramesTracker;)V
+	public fun close ()V
+	public fun onActivityCreated (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityDestroyed (Landroid/app/Activity;)V
+	public fun onActivityPaused (Landroid/app/Activity;)V
+	public fun onActivityPostCreated (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityPostResumed (Landroid/app/Activity;)V
+	public fun onActivityPostStarted (Landroid/app/Activity;)V
+	public fun onActivityPreCreated (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityPrePaused (Landroid/app/Activity;)V
+	public fun onActivityPreStarted (Landroid/app/Activity;)V
+	public fun onActivityResumed (Landroid/app/Activity;)V
+	public fun onActivitySaveInstanceState (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityStarted (Landroid/app/Activity;)V
+	public fun onActivityStopped (Landroid/app/Activity;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/internal/InternalServices;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/AndroidLoggerBatchProcessorFactory : com/ciplnew/bugtracking/logger/ILoggerBatchProcessorFactory {
+	public fun <init> ()V
+	public fun create (Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/BugTrackClient;)Lcom/ciplnew/bugtracking/logger/ILoggerBatchProcessor;
+}
+
+public final class com/ciplnew/bugtracking/android/core/AndroidMetricsBatchProcessorFactory : com/ciplnew/bugtracking/metrics/IMetricsBatchProcessorFactory {
+	public fun <init> ()V
+	public fun create (Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/BugTrackClient;)Lcom/ciplnew/bugtracking/metrics/IMetricsBatchProcessor;
+}
+
+public final class com/ciplnew/bugtracking/android/core/AndroidProfiler$ProfileEndData {
+	public final field didTimeout Z
+	public final field endCpuMillis J
+	public final field endNanos J
+	public final field measurementsMap Ljava/util/Map;
+	public final field traceFile Ljava/io/File;
+	public fun <init> (JJZLjava/io/File;Ljava/util/Map;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/AndroidProfiler$ProfileStartData {
+	public final field startCpuMillis J
+	public final field startNanos J
+	public final field startTimestamp Ljava/util/Date;
+	public fun <init> (JJLjava/util/Date;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/AnrIntegration : com/ciplnew/bugtracking/internal/InternalIntegration, java/io/Closeable {
+	public fun <init> (Landroid/content/Context;)V
+	public fun close ()V
+	public final fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public final fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/internal/InternalServices;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/AnrV2Integration : com/ciplnew/bugtracking/internal/InternalIntegration, java/io/Closeable {
+	public fun <init> (Landroid/content/Context;)V
+	public fun close ()V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/internal/InternalServices;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/AnrWarningListenerIntegration : com/ciplnew/bugtracking/internal/InternalIntegration, java/io/Closeable {
+	public fun <init> (Landroid/content/Context;Lcom/ciplnew/bugtracking/android/core/BuildInfoProvider;)V
+	public fun close ()V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/internal/InternalServices;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/AppComponentsBreadcrumbsIntegration : android/content/ComponentCallbacks2, com/ciplnew/bugtracking/internal/InternalIntegration, java/io/Closeable {
+	public fun <init> (Landroid/content/Context;)V
+	public fun close ()V
+	public fun onConfigurationChanged (Landroid/content/res/Configuration;)V
+	public fun onLowMemory ()V
+	public fun onTrimMemory (I)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/internal/InternalServices;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/AppLifecycleIntegration : com/ciplnew/bugtracking/Integration, java/io/Closeable {
+	public fun <init> ()V
+	public fun close ()V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+}
+
+public abstract interface class com/ciplnew/bugtracking/android/core/AppStartExtension$ExtendAppStartListener {
+	public abstract fun onExtendAppStartRequested ()Lcom/ciplnew/bugtracking/android/core/AppStartExtension$ExtendedAppStart;
+}
+
+public final class com/ciplnew/bugtracking/android/core/AppStartExtension$ExtendedAppStart {
+	public final field span Lcom/ciplnew/bugtracking/ISpan;
+	public final field transaction Lcom/ciplnew/bugtracking/ITransaction;
+	public fun <init> (Lcom/ciplnew/bugtracking/ITransaction;Lcom/ciplnew/bugtracking/ISpan;)V
+}
+
+public abstract interface class com/ciplnew/bugtracking/android/core/AppState$AppStateListener {
+	public abstract fun onBackground ()V
+	public abstract fun onForeground ()V
+}
+
+public final class com/ciplnew/bugtracking/android/core/BuildConfig {
+	public static final field BUILD_TYPE Ljava/lang/String;
+	public static final field DEBUG Z
+	public static final field LIBRARY_PACKAGE_NAME Ljava/lang/String;
+	public static final field BUGTRACK_ANDROID_SDK_NAME Ljava/lang/String;
+	public static final field VERSION_NAME Ljava/lang/String;
+	public fun <init> ()V
+}
+
+public abstract class com/ciplnew/bugtracking/android/core/EnvelopeFileObserverIntegration : com/ciplnew/bugtracking/internal/InternalIntegration, java/io/Closeable {
+	protected final field startLock Lcom/ciplnew/bugtracking/util/AutoClosableReentrantLock;
+	public fun <init> ()V
+	public fun close ()V
+	public static fun getOutboxFileObserver ()Lcom/ciplnew/bugtracking/android/core/EnvelopeFileObserverIntegration;
+	public final fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public final fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/internal/InternalServices;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/FeedbackShakeIntegration : android/app/Application$ActivityLifecycleCallbacks, com/ciplnew/bugtracking/BugTrackFeedbackOptions$IShakeController, com/ciplnew/bugtracking/internal/InternalIntegration, java/io/Closeable {
+	public fun <init> (Landroid/app/Application;)V
+	public fun close ()V
+	public fun disableOnShake ()V
+	public fun enableOnShake ()V
+	public fun isOnShakeEnabled ()Z
+	public fun onActivityCreated (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityDestroyed (Landroid/app/Activity;)V
+	public fun onActivityPaused (Landroid/app/Activity;)V
+	public fun onActivityResumed (Landroid/app/Activity;)V
+	public fun onActivitySaveInstanceState (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityStarted (Landroid/app/Activity;)V
+	public fun onActivityStopped (Landroid/app/Activity;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/internal/InternalServices;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/LoadClass : com/ciplnew/bugtracking/util/LoadClass {
+	public fun <init> ()V
+	public fun isClassAvailable (Ljava/lang/String;Lcom/ciplnew/bugtracking/ILogger;)Z
+	public fun isClassAvailable (Ljava/lang/String;Lcom/ciplnew/bugtracking/BugTrackOptions;)Z
+	public fun loadClass (Ljava/lang/String;Lcom/ciplnew/bugtracking/ILogger;)Ljava/lang/Class;
+}
+
+public final class com/ciplnew/bugtracking/android/core/NativeEventCollector$NativeEventData {
+	public fun getEnvelope ()Lcom/ciplnew/bugtracking/BugTrackEnvelope;
+	public fun getEvent ()Lcom/ciplnew/bugtracking/BugTrackEvent;
+	public fun getFile ()Ljava/io/File;
+}
+
+public final class com/ciplnew/bugtracking/android/core/NdkIntegration : com/ciplnew/bugtracking/Integration, java/io/Closeable {
+	public static final field BUGTRACK_NDK_CLASS_NAME Ljava/lang/String;
+	public static final field BUGTRACK_NDK_OUTPROC_CLASS_NAME Ljava/lang/String;
+	public fun <init> (Ljava/lang/Class;)V
+	public fun close ()V
+	public final fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/NetworkBreadcrumbsIntegration : com/ciplnew/bugtracking/Integration, java/io/Closeable {
+	public fun <init> (Landroid/content/Context;Lcom/ciplnew/bugtracking/android/core/BuildInfoProvider;)V
+	public fun close ()V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/BugTrackAndroid {
+	public static fun init (Landroid/content/Context;)V
+	public static fun init (Landroid/content/Context;Lcom/ciplnew/bugtracking/ILogger;)V
+	public static fun init (Landroid/content/Context;Lcom/ciplnew/bugtracking/ILogger;Lcom/ciplnew/bugtracking/BugTrack$OptionsConfiguration;)V
+	public static fun init (Landroid/content/Context;Lcom/ciplnew/bugtracking/BugTrack$OptionsConfiguration;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/BugTrackAndroidOptions : com/ciplnew/bugtracking/BugTrackOptions {
+	public fun <init> ()V
+	public fun enableAllAutoBreadcrumbs (Z)V
+	public fun getAnrProfilingSampleRate ()Ljava/lang/Double;
+	public fun getAnrTimeoutIntervalMillis ()J
+	public fun getBeforeScreenshotCaptureCallback ()Lcom/ciplnew/bugtracking/android/core/BugTrackAndroidOptions$BeforeCaptureCallback;
+	public fun getBeforeViewHierarchyCaptureCallback ()Lcom/ciplnew/bugtracking/android/core/BugTrackAndroidOptions$BeforeCaptureCallback;
+	public fun getDebugImagesLoader ()Lcom/ciplnew/bugtracking/android/core/IDebugImagesLoader;
+	public fun getNdkAppHangTimeoutIntervalMillis ()J
+	public fun getNonFatalAnrSampleRate ()Ljava/lang/Double;
+	public fun getNonFatalAnrThresholdMs ()J
+	public fun getScreenshot ()Lcom/ciplnew/bugtracking/android/core/BugTrackScreenshotOptions;
+	public fun getTombstoneMergeTimeThresholdMillis ()J
+	public fun getWebViewTracing ()Lcom/ciplnew/bugtracking/android/core/BugTrackWebViewTracingOptions;
+	public fun isAnrEnabled ()Z
+	public fun isAnrProfilingEnabled ()Z
+	public fun isAnrReportInDebug ()Z
+	public fun isAttachAnrThreadDump ()Z
+	public fun isAttachRawTombstone ()Z
+	public fun isAttachScreenshot ()Z
+	public fun isAttachViewHierarchy ()Z
+	public fun isCollectAdditionalContext ()Z
+	public fun isCollectExternalStorageContext ()Z
+	public fun isEnableActivityLifecycleBreadcrumbs ()Z
+	public fun isEnableActivityLifecycleTracingAutoFinish ()Z
+	public fun isEnableAnrFingerprinting ()Z
+	public fun isEnableAnrWarningBreadcrumbs ()Z
+	public fun isEnableAppComponentBreadcrumbs ()Z
+	public fun isEnableAppLifecycleBreadcrumbs ()Z
+	public fun isEnableAutoActivityLifecycleTracing ()Z
+	public fun isEnableAutoTraceIdGeneration ()Z
+	public fun isEnableFramesTracking ()Z
+	public fun isEnableNdk ()Z
+	public fun isEnableNdkAppHangTracking ()Z
+	public fun isEnableNetworkEventBreadcrumbs ()Z
+	public fun isEnablePerformanceV2 ()Z
+	public fun isEnableRootCheck ()Z
+	public fun isEnableScopeSync ()Z
+	public fun isEnableStandaloneAppStartTracing ()Z
+	public fun isEnableSystemEventBreadcrumbs ()Z
+	public fun isEnableSystemEventBreadcrumbsExtras ()Z
+	public fun isMemoryLimiterEnabled ()Z
+	public fun isReportHistoricalAnrs ()Z
+	public fun isReportHistoricalMemoryLimiterExits ()Z
+	public fun isReportHistoricalTombstones ()Z
+	public fun isTombstoneEnabled ()Z
+	public fun setAnrEnabled (Z)V
+	public fun setAnrProfilingSampleRate (Ljava/lang/Double;)V
+	public fun setAnrReportInDebug (Z)V
+	public fun setAnrTimeoutIntervalMillis (J)V
+	public fun setAttachAnrThreadDump (Z)V
+	public fun setAttachRawTombstone (Z)V
+	public fun setAttachScreenshot (Z)V
+	public fun setAttachViewHierarchy (Z)V
+	public fun setBeforeScreenshotCaptureCallback (Lcom/ciplnew/bugtracking/android/core/BugTrackAndroidOptions$BeforeCaptureCallback;)V
+	public fun setBeforeViewHierarchyCaptureCallback (Lcom/ciplnew/bugtracking/android/core/BugTrackAndroidOptions$BeforeCaptureCallback;)V
+	public fun setCollectAdditionalContext (Z)V
+	public fun setCollectExternalStorageContext (Z)V
+	public fun setDebugImagesLoader (Lcom/ciplnew/bugtracking/android/core/IDebugImagesLoader;)V
+	public fun setEnableActivityLifecycleBreadcrumbs (Z)V
+	public fun setEnableActivityLifecycleTracingAutoFinish (Z)V
+	public fun setEnableAnrFingerprinting (Z)V
+	public fun setEnableAnrWarningBreadcrumbs (Z)V
+	public fun setEnableAppComponentBreadcrumbs (Z)V
+	public fun setEnableAppLifecycleBreadcrumbs (Z)V
+	public fun setEnableAutoActivityLifecycleTracing (Z)V
+	public fun setEnableAutoTraceIdGeneration (Z)V
+	public fun setEnableFramesTracking (Z)V
+	public fun setEnableNdk (Z)V
+	public fun setEnableNdkAppHangTracking (Z)V
+	public fun setEnableNetworkEventBreadcrumbs (Z)V
+	public fun setEnablePerformanceV2 (Z)V
+	public fun setEnableRootCheck (Z)V
+	public fun setEnableScopeSync (Z)V
+	public fun setEnableStandaloneAppStartTracing (Z)V
+	public fun setEnableSystemEventBreadcrumbs (Z)V
+	public fun setEnableSystemEventBreadcrumbsExtras (Z)V
+	public fun setMemoryLimiterEnabled (Z)V
+	public fun setNdkAppHangTimeoutIntervalMillis (J)V
+	public fun setNonFatalAnrSampleRate (Ljava/lang/Double;)V
+	public fun setNonFatalAnrThresholdMs (J)V
+	public fun setReportHistoricalAnrs (Z)V
+	public fun setReportHistoricalMemoryLimiterExits (Z)V
+	public fun setReportHistoricalTombstones (Z)V
+	public fun setTombstoneEnabled (Z)V
+	public fun setTombstoneMergeTimeThresholdMillis (J)V
+}
+
+public abstract interface class com/ciplnew/bugtracking/android/core/BugTrackAndroidOptions$BeforeCaptureCallback {
+	public abstract fun execute (Lcom/ciplnew/bugtracking/BugTrackEvent;Lcom/ciplnew/bugtracking/Hint;Z)Z
+}
+
+public final class com/ciplnew/bugtracking/android/core/BugTrackScreenshotOptions : com/ciplnew/bugtracking/BugTrackMaskingOptions {
+	public fun <init> ()V
+	public fun setMaskAllImages (Z)V
+	public fun trackCustomMasking ()V
+}
+
+public abstract interface class com/ciplnew/bugtracking/android/core/BugTrackShakeDetector$Listener {
+	public abstract fun onShake ()V
+}
+
+public final class com/ciplnew/bugtracking/android/core/BugTrackUserFeedbackButton : android/widget/Button {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;I)V
+	public fun <init> (Landroid/content/Context;Landroid/util/AttributeSet;II)V
+	public fun setOnClickListener (Landroid/view/View$OnClickListener;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/BugTrackUserFeedbackDialog : com/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm {
+}
+
+public final class com/ciplnew/bugtracking/android/core/BugTrackUserFeedbackDialog$Builder : com/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm$Builder {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;I)V
+	public fun <init> (Landroid/content/Context;ILcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackDialog$OptionsConfiguration;)V
+	public fun <init> (Landroid/content/Context;Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackDialog$OptionsConfiguration;)V
+	public fun associatedEventId (Lcom/ciplnew/bugtracking/protocol/BugTrackId;)Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackDialog$Builder;
+	public synthetic fun associatedEventId (Lcom/ciplnew/bugtracking/protocol/BugTrackId;)Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm$Builder;
+	public fun configurator (Lcom/ciplnew/bugtracking/BugTrackFeedbackOptions$OptionsConfigurator;)Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackDialog$Builder;
+	public synthetic fun configurator (Lcom/ciplnew/bugtracking/BugTrackFeedbackOptions$OptionsConfigurator;)Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm$Builder;
+	public fun create ()Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackDialog;
+	public synthetic fun create ()Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm;
+}
+
+public abstract interface class com/ciplnew/bugtracking/android/core/BugTrackUserFeedbackDialog$OptionsConfiguration : com/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm$OptionsConfiguration {
+}
+
+public class com/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm : android/app/AlertDialog {
+	protected fun onCreate (Landroid/os/Bundle;)V
+	public fun onDetachedFromWindow ()V
+	protected fun onStart ()V
+	protected fun onStop ()V
+	public fun setCancelable (Z)V
+	public fun setOnDismissListener (Landroid/content/DialogInterface$OnDismissListener;)V
+	public fun show ()V
+}
+
+public class com/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm$Builder {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;I)V
+	public fun <init> (Landroid/content/Context;ILcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm$OptionsConfiguration;)V
+	public fun <init> (Landroid/content/Context;Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm$OptionsConfiguration;)V
+	public fun associatedEventId (Lcom/ciplnew/bugtracking/protocol/BugTrackId;)Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm$Builder;
+	public fun configurator (Lcom/ciplnew/bugtracking/BugTrackFeedbackOptions$OptionsConfigurator;)Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm$Builder;
+	public fun create ()Lcom/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm;
+}
+
+public abstract interface class com/ciplnew/bugtracking/android/core/BugTrackUserFeedbackForm$OptionsConfiguration {
+	public abstract fun configure (Landroid/content/Context;Lcom/ciplnew/bugtracking/BugTrackFeedbackOptions;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/BugTrackWebViewTracing {
+	public static fun addTracePropagation (Landroid/webkit/WebView;)Z
+	public static fun addTracePropagation (Landroid/webkit/WebView;Ljava/util/List;)Z
+	public static fun addTracePropagation (Landroid/webkit/WebView;[Ljava/lang/String;)Z
+}
+
+public final class com/ciplnew/bugtracking/android/core/BugTrackWebViewTracingOptions {
+	public fun <init> ()V
+	public fun getAllowedHosts ()Ljava/util/List;
+	public fun setAllowedHosts (Ljava/util/List;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/SystemEventsBreadcrumbsIntegration : com/ciplnew/bugtracking/android/core/AppState$AppStateListener, com/ciplnew/bugtracking/internal/InternalIntegration, java/io/Closeable {
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Landroid/os/Handler;)V
+	public fun <init> (Landroid/content/Context;Ljava/util/List;)V
+	public fun close ()V
+	public static fun getDefaultActions ()Ljava/util/List;
+	public fun onBackground ()V
+	public fun onForeground ()V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/internal/InternalServices;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/UserInteractionIntegration : android/app/Application$ActivityLifecycleCallbacks, com/ciplnew/bugtracking/Integration, java/io/Closeable {
+	public fun <init> (Landroid/app/Application;Lcom/ciplnew/bugtracking/util/LoadClass;)V
+	public fun close ()V
+	public fun onActivityCreated (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityDestroyed (Landroid/app/Activity;)V
+	public fun onActivityPaused (Landroid/app/Activity;)V
+	public fun onActivityResumed (Landroid/app/Activity;)V
+	public fun onActivitySaveInstanceState (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityStarted (Landroid/app/Activity;)V
+	public fun onActivityStopped (Landroid/app/Activity;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/anr/AnrProfilingIntegration : com/ciplnew/bugtracking/Integration, com/ciplnew/bugtracking/android/core/AppState$AppStateListener, java/io/Closeable, java/lang/Runnable {
+	public static final field POLLING_INTERVAL_MS J
+	public static final field THRESHOLD_ANR_MS J
+	public fun <init> ()V
+	public fun close ()V
+	public fun onBackground ()V
+	public fun onForeground ()V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun run ()V
+}
+
+public abstract class com/ciplnew/bugtracking/android/core/performance/ActivityLifecycleCallbacksAdapter : android/app/Application$ActivityLifecycleCallbacks {
+	public fun <init> ()V
+	public fun onActivityCreated (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityDestroyed (Landroid/app/Activity;)V
+	public fun onActivityPaused (Landroid/app/Activity;)V
+	public fun onActivityResumed (Landroid/app/Activity;)V
+	public fun onActivitySaveInstanceState (Landroid/app/Activity;Landroid/os/Bundle;)V
+	public fun onActivityStarted (Landroid/app/Activity;)V
+	public fun onActivityStopped (Landroid/app/Activity;)V
+}
+
+public final class com/ciplnew/bugtracking/android/core/performance/AppStartMetrics$AppStartType : java/lang/Enum {
+	public static final field COLD Lcom/ciplnew/bugtracking/android/core/performance/AppStartMetrics$AppStartType;
+	public static final field UNKNOWN Lcom/ciplnew/bugtracking/android/core/performance/AppStartMetrics$AppStartType;
+	public static final field WARM Lcom/ciplnew/bugtracking/android/core/performance/AppStartMetrics$AppStartType;
+	public static fun valueOf (Ljava/lang/String;)Lcom/ciplnew/bugtracking/android/core/performance/AppStartMetrics$AppStartType;
+	public static fun values ()[Lcom/ciplnew/bugtracking/android/core/performance/AppStartMetrics$AppStartType;
+}
+
+public abstract interface class com/ciplnew/bugtracking/android/core/performance/AppStartMetrics$HeadlessAppStartListener {
+	public abstract fun onHeadlessAppStart ()V
+}
+
+public final class com/ciplnew/bugtracking/android/core/performance/WindowContentChangedCallback : com/ciplnew/bugtracking/android/core/internal/gestures/WindowCallbackAdapter {
+	public fun <init> (Landroid/view/Window$Callback;Ljava/lang/Runnable;)V
+	public fun onContentChanged ()V
+}
+
+public abstract interface class com/ciplnew/bugtracking/android/core/util/AndroidLazyEvaluator$AndroidEvaluator {
+	public abstract fun evaluate (Landroid/content/Context;)Ljava/lang/Object;
+}
+

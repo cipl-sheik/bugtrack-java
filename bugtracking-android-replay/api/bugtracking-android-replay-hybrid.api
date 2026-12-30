@@ -1,0 +1,89 @@
+public class com/ciplnew/bugtracking/android/replay/DefaultReplayBreadcrumbConverter : com/ciplnew/bugtracking/ReplayBreadcrumbConverter {
+	public static final field $stable I
+	public fun <init> ()V
+	public fun <init> (Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun convert (Lcom/ciplnew/bugtracking/Breadcrumb;)Lcom/ciplnew/bugtracking/rrweb/RRWebEvent;
+}
+
+public abstract interface class com/ciplnew/bugtracking/android/replay/Recorder : java/io/Closeable {
+	public abstract fun onConfigurationChanged (Lcom/ciplnew/bugtracking/android/replay/ScreenshotRecorderConfig;)V
+	public abstract fun pause ()V
+	public abstract fun reset ()V
+	public abstract fun resume ()V
+	public abstract fun start ()V
+	public abstract fun stop ()V
+}
+
+public final class com/ciplnew/bugtracking/android/replay/ReplayIntegration : com/ciplnew/bugtracking/IConnectionStatusProvider$IConnectionStatusObserver, com/ciplnew/bugtracking/ReplayController, com/ciplnew/bugtracking/android/replay/ScreenshotRecorderCallback, com/ciplnew/bugtracking/android/replay/WindowCallback, com/ciplnew/bugtracking/android/replay/gestures/TouchRecorderCallback, com/ciplnew/bugtracking/internal/InternalIntegration, com/ciplnew/bugtracking/transport/RateLimiter$IRateLimitObserver, java/io/Closeable {
+	public static final field $stable I
+	public fun <init> (Landroid/content/Context;)V
+	public fun <init> (Landroid/content/Context;Lcom/ciplnew/bugtracking/transport/ICurrentDateProvider;)V
+	public fun <init> (Landroid/content/Context;Lcom/ciplnew/bugtracking/transport/ICurrentDateProvider;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V
+	public synthetic fun <init> (Landroid/content/Context;Lcom/ciplnew/bugtracking/transport/ICurrentDateProvider;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun <init> (Landroid/content/Context;Lkotlin/jvm/functions/Function0;Lkotlin/jvm/functions/Function1;)V
+	public fun captureReplay (Ljava/lang/Boolean;)Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public fun close ()V
+	public fun disableDebugMaskingOverlay ()V
+	public fun enableDebugMaskingOverlay ()V
+	public fun flush ()V
+	public fun getBreadcrumbConverter ()Lcom/ciplnew/bugtracking/ReplayBreadcrumbConverter;
+	public final fun getReplayCacheDir ()Ljava/io/File;
+	public fun getReplayId ()Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public fun isDebugMaskingOverlayEnabled ()Z
+	public fun isRecording ()Z
+	public fun onAppBackgrounded ()V
+	public fun onAppForegrounded (Z)V
+	public fun onAppSessionEnded ()V
+	public final fun onConfigurationChanged (Lcom/ciplnew/bugtracking/android/replay/ScreenshotRecorderConfig;)V
+	public fun onConnectionStatusChanged (Lcom/ciplnew/bugtracking/IConnectionStatusProvider$ConnectionStatus;)V
+	public fun onRateLimitChanged (Lcom/ciplnew/bugtracking/transport/RateLimiter;)V
+	public fun onScreenshotRecorded (Landroid/graphics/Bitmap;)V
+	public fun onScreenshotRecorded (Ljava/io/File;J)V
+	public fun onScreenshotRecorded ([BII)V
+	public fun onTouchEvent (Landroid/view/MotionEvent;)V
+	public fun onWindowSizeChanged (II)V
+	public fun pause ()V
+	public fun pauseTouchTracking ()V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/internal/InternalServices;)V
+	public fun registerSegmentName (Ljava/lang/String;)V
+	public fun registerTraceId (Lcom/ciplnew/bugtracking/protocol/BugTrackId;)V
+	public fun resume ()V
+	public fun resumeTouchTracking ()V
+	public fun setBreadcrumbConverter (Lcom/ciplnew/bugtracking/ReplayBreadcrumbConverter;)V
+	public final fun setRecorder (Lcom/ciplnew/bugtracking/android/replay/Recorder;)V
+	public fun start ()V
+	public fun startBuffering ()V
+	public fun stop ()V
+}
+
+public abstract interface class com/ciplnew/bugtracking/android/replay/ScreenshotRecorderCallback {
+	public abstract fun onScreenshotRecorded ([BII)V
+}
+
+public final class com/ciplnew/bugtracking/android/replay/ScreenshotRecorderCallback$DefaultImpls {
+	public static fun onScreenshotRecorded (Lcom/ciplnew/bugtracking/android/replay/ScreenshotRecorderCallback;[BII)V
+}
+
+public final class com/ciplnew/bugtracking/android/replay/ScreenshotRecorderConfig {
+	public static final field $stable I
+	public fun <init> (IIFFII)V
+	public final fun component1 ()I
+	public final fun component2 ()I
+	public final fun component3 ()F
+	public final fun component4 ()F
+	public final fun component5 ()I
+	public final fun component6 ()I
+	public final fun copy (IIFFII)Lcom/ciplnew/bugtracking/android/replay/ScreenshotRecorderConfig;
+	public static synthetic fun copy$default (Lcom/ciplnew/bugtracking/android/replay/ScreenshotRecorderConfig;IIFFIIILjava/lang/Object;)Lcom/ciplnew/bugtracking/android/replay/ScreenshotRecorderConfig;
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getBitRate ()I
+	public final fun getFrameRate ()I
+	public final fun getRecordingHeight ()I
+	public final fun getRecordingWidth ()I
+	public final fun getScaleFactorX ()F
+	public final fun getScaleFactorY ()F
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+

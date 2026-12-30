@@ -1,0 +1,323 @@
+minVersion: 3.9.0
+changelog:
+  policy: auto
+preReleaseCommand: bash scripts/bump-version.sh
+versioning:
+  policy: manual
+targets:
+  - name: maven
+    includeNames: /^bugtracking.*$/
+    gradleCliPath: ./gradlew
+    mavenCliPath: scripts/mvnw
+    mavenSettingsPath: scripts/settings.xml
+    mavenRepoId: ossrh-staging-api
+    mavenRepoUrl: https://ossrh-staging-api.central.sonatype.com/service/local/staging/deploy/maven2/
+    android:
+      distDirRegex: /^(bugtracking-android-|.*-android).*$/
+      fileReplaceeRegex: /\d+\.\d+\.\d+(-\w+(\.\d+)?)?(-SNAPSHOT)?/
+      fileReplacerStr: release.aar
+  - name: github
+    excludeNames: /^libbugtracking.*\.so$/
+  - name: registry
+    # Every package carries name/packageUrl/mainDocsUrl/apiDocsUrl so craft can create the
+    # registry entry itself when we add a new artifact. Craft only reads them for a package it
+    # hasn't published before, but defining them all here for conistency and 
+    # as a single source of truth.
+    sdks:
+      maven:io.github.cipl-sheik:bugtracking:
+        name: io.github.cipl-sheik:bugtracking
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-spring:
+        name: io.github.cipl-sheik:bugtracking-spring
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-spring
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/spring/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-spring-jakarta:
+        name: io.github.cipl-sheik:bugtracking-spring-jakarta
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-spring-jakarta
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/spring/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-spring-7:
+        name: io.github.cipl-sheik:bugtracking-spring-7
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-spring-7
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/spring/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-spring-boot:
+        name: io.github.cipl-sheik:bugtracking-spring-boot
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-spring-boot
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/spring-boot/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-spring-boot-jakarta:
+        name: io.github.cipl-sheik:bugtracking-spring-boot-jakarta
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-spring-boot-jakarta
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/spring-boot/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-spring-boot-starter:
+        name: io.github.cipl-sheik:bugtracking-spring-boot-starter
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-spring-boot-starter
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/spring-boot/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-spring-boot:
+        name: io.github.cipl-sheik:bugtracking-spring-boot
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-spring-boot
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/spring-boot/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-spring-boot-4:
+        name: io.github.cipl-sheik:bugtracking-spring-boot-4
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-spring-boot-4
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/spring-boot/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-spring-boot-4-starter:
+        name: io.github.cipl-sheik:bugtracking-spring-boot-4-starter
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-spring-boot-4-starter
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/spring-boot/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-servlet:
+        name: io.github.cipl-sheik:bugtracking-servlet
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-servlet
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-servlet-jakarta:
+        name: io.github.cipl-sheik:bugtracking-servlet-jakarta
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-servlet-jakarta
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-logback:
+        name: io.github.cipl-sheik:bugtracking-logback
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-logback
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/logback/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-log4j2:
+        name: io.github.cipl-sheik:bugtracking-log4j2
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-log4j2
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/log4j2/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-jul:
+        name: io.github.cipl-sheik:bugtracking-jul
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-jul
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/jul/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-apache-http-client-5:
+        name: io.github.cipl-sheik:bugtracking-apache-http-client-5
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-apache-http-client-5
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android:
+        name: io.github.cipl-sheik:bugtracking-android
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android-core:
+        name: io.github.cipl-sheik:bugtracking-android-core
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android-core
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android-distribution:
+        name: io.github.cipl-sheik:bugtracking-android-distribution
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android-distribution
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/build-distribution/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android-ndk:
+        name: io.github.cipl-sheik:bugtracking-android-ndk
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android-ndk
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android-ndk-outproc:
+        name: io.github.cipl-sheik:bugtracking-android-ndk-outproc
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android-ndk-outproc
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/configuration/using-ndk/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android-timber:
+        name: io.github.cipl-sheik:bugtracking-android-timber
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android-timber
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/timber/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-kotlin-extensions:
+        name: io.github.cipl-sheik:bugtracking-kotlin-extensions
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-kotlin-extensions
+        mainDocsUrl: https://docs.bugtracking.io/platforms/kotlin/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android-fragment:
+        name: io.github.cipl-sheik:bugtracking-android-fragment
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android-fragment
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/fragment/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-bom:
+        name: io.github.cipl-sheik:bugtracking-bom
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-bom
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/configuration/bill-of-materials/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-openfeign:
+        name: io.github.cipl-sheik:bugtracking-openfeign
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-openfeign
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/open-feign/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-openfeature:
+        name: io.github.cipl-sheik:bugtracking-openfeature
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-openfeature
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/integrations/openfeature/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-launchdarkly-android:
+        name: io.github.cipl-sheik:bugtracking-launchdarkly-android
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-launchdarkly-android
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/launchdarkly/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-launchdarkly-server:
+        name: io.github.cipl-sheik:bugtracking-launchdarkly-server
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-launchdarkly-server
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/integrations/launchdarkly/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-opentelemetry-agent:
+        name: io.github.cipl-sheik:bugtracking-opentelemetry-agent
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-opentelemetry-agent
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/opentelemetry/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      # TODO: Add after first release of the artifact.
+      # maven:io.github.cipl-sheik:bugtracking-opentelemetry-bom:
+      maven:io.github.cipl-sheik:bugtracking-opentelemetry-agentcustomization:
+        name: io.github.cipl-sheik:bugtracking-opentelemetry-agentcustomization
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-opentelemetry-agentcustomization
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/opentelemetry/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-opentelemetry-agentless:
+        name: io.github.cipl-sheik:bugtracking-opentelemetry-agentless
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-opentelemetry-agentless
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/opentelemetry/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-opentelemetry-agentless-spring:
+        name: io.github.cipl-sheik:bugtracking-opentelemetry-agentless-spring
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-opentelemetry-agentless-spring
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/opentelemetry/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-opentelemetry-bootstrap:
+        name: io.github.cipl-sheik:bugtracking-opentelemetry-bootstrap
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-opentelemetry-bootstrap
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/opentelemetry/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-opentelemetry-core:
+        name: io.github.cipl-sheik:bugtracking-opentelemetry-core
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-opentelemetry-core
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/opentelemetry/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-opentelemetry-otlp:
+        name: io.github.cipl-sheik:bugtracking-opentelemetry-otlp
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-opentelemetry-otlp
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/opentelemetry/setup/otlp/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-opentelemetry-otlp-spring:
+        name: io.github.cipl-sheik:bugtracking-opentelemetry-otlp-spring
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-opentelemetry-otlp-spring
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/guides/spring-boot/opentelemetry/setup/otlp/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-kafka:
+        name: io.github.cipl-sheik:bugtracking-kafka
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-kafka
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/integrations/kafka/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-apollo:
+        name: io.github.cipl-sheik:bugtracking-apollo
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-apollo
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/apollo2/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-jdbc:
+        name: io.github.cipl-sheik:bugtracking-jdbc
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-jdbc
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/jdbc/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-jcache:
+        name: io.github.cipl-sheik:bugtracking-jcache
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-jcache
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/integrations/jcache/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-graphql:
+        name: io.github.cipl-sheik:bugtracking-graphql
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-graphql
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/integrations/graphql/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-graphql-22:
+        name: io.github.cipl-sheik:bugtracking-graphql-22
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-graphql-22
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/integrations/graphql22/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-graphql-core:
+        name: io.github.cipl-sheik:bugtracking-graphql-core
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-graphql-core
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/integrations/graphql/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-quartz:
+        name: io.github.cipl-sheik:bugtracking-quartz
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-quartz
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/integrations/quartz/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-okhttp:
+        name: io.github.cipl-sheik:bugtracking-okhttp
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-okhttp
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/okhttp/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android-navigation:
+        name: io.github.cipl-sheik:bugtracking-android-navigation
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android-navigation
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/navigation/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android-navigation3:
+        name: io.github.cipl-sheik:bugtracking-android-navigation3
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android-navigation3
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/navigation/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-compose:
+        name: io.github.cipl-sheik:bugtracking-compose
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-compose
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/jetpack-compose/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-compose-android:
+        name: io.github.cipl-sheik:bugtracking-compose-android
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-compose-android
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/jetpack-compose/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-compose-desktop:
+        name: io.github.cipl-sheik:bugtracking-compose-desktop
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-compose-desktop
+        mainDocsUrl: https://docs.bugtracking.io/platforms/kotlin/guides/compose-multiplatform/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-apollo-3:
+        name: io.github.cipl-sheik:bugtracking-apollo-3
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-apollo-3
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/apollo3/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android-sqlite:
+        name: io.github.cipl-sheik:bugtracking-android-sqlite
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android-sqlite
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/room-and-sqlite/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-android-replay:
+        name: io.github.cipl-sheik:bugtracking-android-replay
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-android-replay
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/session-replay/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-apollo-4:
+        name: io.github.cipl-sheik:bugtracking-apollo-4
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-apollo-4
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/tracing/instrumentation/apollo4/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-reactor:
+        name: io.github.cipl-sheik:bugtracking-reactor
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-reactor
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/integrations/reactor/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-ktor-client:
+        name: io.github.cipl-sheik:bugtracking-ktor-client
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-ktor-client
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/ktor-client/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-async-profiler:
+        name: io.github.cipl-sheik:bugtracking-async-profiler
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-async-profiler
+        mainDocsUrl: https://docs.bugtracking.io/platforms/java/profiling/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking
+      maven:io.github.cipl-sheik:bugtracking-spotlight:
+        name: io.github.cipl-sheik:bugtracking-spotlight
+        packageUrl: https://central.sonatype.com/artifact/io.github.cipl-sheik/bugtracking-spotlight
+        mainDocsUrl: https://docs.bugtracking.io/platforms/android/integrations/spotlight/
+        apiDocsUrl: https://javadoc.io/doc/com.ciplnew.bugtracking

@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>EmptyFunctionBlock:BugTrackApolloInterceptor.kt$BugTrackApolloInterceptor${}</ID>
+    <ID>SwallowedException:BugTrackApolloInterceptorTest.kt$BugTrackApolloInterceptorTest$e: ApolloException</ID>
+    <ID>TooGenericExceptionCaught:BugTrackApolloInterceptor.kt$BugTrackApolloInterceptor$e: Exception</ID>
+    <ID>TooGenericExceptionThrown:BugTrackApolloInterceptorTest.kt$BugTrackApolloInterceptorTest$throw RuntimeException()</ID>
+  </CurrentIssues>
+</SmellBaseline>

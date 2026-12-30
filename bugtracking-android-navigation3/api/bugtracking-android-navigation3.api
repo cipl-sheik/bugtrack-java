@@ -1,0 +1,64 @@
+public abstract interface class com/ciplnew/bugtracking/compose/navigation3/BackStackEntryMapper {
+	public static final field Companion Lcom/ciplnew/bugtracking/compose/navigation3/BackStackEntryMapper$Companion;
+	public abstract fun map (Ljava/lang/Object;)Lcom/ciplnew/bugtracking/compose/navigation3/BugTrackBackStackEntry;
+}
+
+public final class com/ciplnew/bugtracking/compose/navigation3/BackStackEntryMapper$Companion {
+	public final fun getSerialName ()Lcom/ciplnew/bugtracking/compose/navigation3/BackStackEntryMapper;
+	public final fun getSerialNameAndProperties ()Lcom/ciplnew/bugtracking/compose/navigation3/BackStackEntryMapper;
+}
+
+public final class com/ciplnew/bugtracking/compose/navigation3/BuildConfig {
+	public static final field BUILD_TYPE Ljava/lang/String;
+	public static final field DEBUG Z
+	public static final field LIBRARY_PACKAGE_NAME Ljava/lang/String;
+	public static final field VERSION_NAME Ljava/lang/String;
+	public fun <init> ()V
+}
+
+public final class com/ciplnew/bugtracking/compose/navigation3/BugTrackBackStackEntry {
+	public static final field $stable I
+	public fun <init> (Ljava/lang/String;Ljava/util/Map;)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/util/Map;ILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getArguments ()Ljava/util/Map;
+	public final fun getName ()Ljava/lang/String;
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/compose/navigation3/BugTrackNavEffectKt {
+	public static final fun BugTrackNavEffect (Ljava/util/List;Lcom/ciplnew/bugtracking/compose/navigation3/BackStackEntryMapper;Lcom/ciplnew/bugtracking/compose/navigation3/BugTrackNavOptions;Landroidx/compose/runtime/Composer;II)V
+}
+
+public final class com/ciplnew/bugtracking/compose/navigation3/BugTrackNavOptions {
+	public static final field $stable I
+	public synthetic fun <init> (ZZZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCaptureBackStack ()Z
+	public final fun getEnableNavigationBreadcrumbs ()Z
+	public final fun getEnableNavigationTransactions ()Z
+	public final fun getMaxCapturedBackStackEntries ()I
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/compose/navigation3/BugTrackNavOptions$Builder {
+	public static final field $stable I
+	public fun <init> ()V
+	public final fun build ()Lcom/ciplnew/bugtracking/compose/navigation3/BugTrackNavOptions;
+	public final fun getCaptureBackStack ()Z
+	public final fun getEnableNavigationBreadcrumbs ()Z
+	public final fun getEnableNavigationTransactions ()Z
+	public final fun getMaxCapturedBackStackEntries ()I
+	public final fun setCaptureBackStack (Z)V
+	public final fun setEnableNavigationBreadcrumbs (Z)V
+	public final fun setEnableNavigationTransactions (Z)V
+	public final fun setMaxCapturedBackStackEntries (I)V
+}
+
+public final class com/ciplnew/bugtracking/compose/navigation3/BugTrackNavOptionsKt {
+	public static final fun BugTrackNavOptions (Lkotlin/jvm/functions/Function1;)Lcom/ciplnew/bugtracking/compose/navigation3/BugTrackNavOptions;
+	public static synthetic fun BugTrackNavOptions$default (Lkotlin/jvm/functions/Function1;ILjava/lang/Object;)Lcom/ciplnew/bugtracking/compose/navigation3/BugTrackNavOptions;
+}
+

@@ -1,0 +1,15 @@
+public final class com/ciplnew/bugtracking/transport/apache/ApacheHttpClientTransport : com/ciplnew/bugtracking/transport/ITransport {
+	public fun <init> (Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/RequestDetails;Lorg/apache/hc/client5/http/impl/async/CloseableHttpAsyncClient;Lcom/ciplnew/bugtracking/transport/RateLimiter;)V
+	public fun close ()V
+	public fun close (Z)V
+	public fun flush (J)V
+	public fun getRateLimiter ()Lcom/ciplnew/bugtracking/transport/RateLimiter;
+	public fun send (Lcom/ciplnew/bugtracking/BugTrackEnvelope;Lcom/ciplnew/bugtracking/Hint;)V
+}
+
+public final class com/ciplnew/bugtracking/transport/apache/ApacheHttpClientTransportFactory : com/ciplnew/bugtracking/ITransportFactory {
+	public fun <init> ()V
+	public fun <init> (Lorg/apache/hc/core5/util/TimeValue;)V
+	public fun create (Lcom/ciplnew/bugtracking/BugTrackOptions;Lcom/ciplnew/bugtracking/RequestDetails;)Lcom/ciplnew/bugtracking/transport/ITransport;
+}
+

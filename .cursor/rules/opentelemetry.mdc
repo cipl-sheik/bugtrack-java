@@ -1,0 +1,97 @@
+---
+alwaysApply: false
+description: Java SDK OpenTelemetry Integration
+---
+# Java SDK OpenTelemetry Integration
+
+## Overview
+
+The BugTrack Java SDK provides comprehensive OpenTelemetry integration through multiple modules:
+
+- `bugtracking-opentelemetry-core`: Core OpenTelemetry integration functionality
+- `bugtracking-opentelemetry-agent`: Java Agent-based integration for automatic instrumentation
+- `bugtracking-opentelemetry-agentless`: Manual instrumentation without Java agent
+- `bugtracking-opentelemetry-agentless-spring`: Spring-specific agentless integration
+- `bugtracking-opentelemetry-bootstrap`: Classes that go into the bootstrap classloader when the agent is used. For agentless they are simply used in the applications classloader.
+- `bugtracking-opentelemetry-agentcustomization`: Classes that help wire up BugTrack in OpenTelemetry. These land in the agent classloader when the agent is used. For agentless they are simply used in the application classloader.
+- `bugtracking-opentelemetry-otlp`: Classes for using OpenTelemetry to send spans to BugTrack using the OTLP endpoint and have BugTrack use OpenTelemetry trace and span id.
+- `bugtracking-opentelemetry-otlp-spring`: Spring Boot convenience module that includes `bugtracking-opentelemetry-otlp` and the OpenTelemetry Spring Boot starter as transitive dependencies.
+
+## Advantages over using BugTrack without OpenTelemetry
+
+- Support for more libraries and frameworks
+    - See https://github.com/open-telemetry/opentelemetry-java-instrumentation/tree/main/instrumentation for a list of supported libraries and frameworks
+- More automated Performance instrumentation (spans) created
+    - Using `bugtracking-opentelemetry-agent` offers most support
+    - Using `bugtracking-opentelemetry-agentless-spring` for Spring Boot also has a lot of supported libraries, altough fewer than the agent does
+    - Note that `bugtracking-opentelemetry-agentless` will not have any OpenTelemetry auto instrumentation
+- BugTrack also relies on OpenTelemetry `Context` propagation to propagate BugTrack `Scopes`, ensuring e.g. that execution flow for a request shares data and does not leak data into other requests.
+- OpenTelemetry also offers better support for distributed tracing since more libraries are supported for attaching tracing information to outgoing requests and picking up incoming tracing information.
+
+## Key Components
+
+### Agent vs Agentless
+
+**Java Agent-based integration**:
+- Automatic instrumentation via Java agent
+- Can be added to any JAR when starting, no extra dependencies or code changes required. Just add the agent when running the application, e.g. `BUGTRACK_PROPERTIES_FILE=bugtracking.properties JAVA_TOOL_OPTIONS="-javaagent:bugtracking-opentelemetry-agent.jar" java -jar your-application.jar`.
+- Uses OpenTelemetry Java agent with BugTrack extensions
+- Uses bytecode manipulation
+
+**Agentless-Spring integration**:
+- Automatic instrumentation setup via Spring Boot
+- Dependency needs to be added to the project.
+
+**Agentless integration**:
+- Manual instrumentation setup
+- Dependency needs to be added to the project.
+
+**Manual Integration**:
+While it's possible to manually wire up all the required classes to make BugTrack and OpenTelemetry work together, we do not recommend this.
+It is instead preferrable to use `BugTrackAutoConfigurationCustomizerProvider` so the BugTrack SDK has a place to manage required classes and update it when changes are needed.
+This way customers receive the updated config automatically as oppposed to having to update manually, wire in new classes, remove old ones etc.
+
+### Integration Architecture
+
+BugTrack will try to locate certain classes that come with the BugTrack OpenTelemetry integration to:
+- Determine whether any BugTrack OpenTelemetry integration is present
+- Determine which mode to use and in turn which BugTrack auto instrumentation to suppress
+
+Reflection is used to search for `com.ciplnew.bugtracking.opentelemetry.OtelContextScopesStorage` and use it instead of `DefaultScopesStorage` when a BugTrack OpenTelemetry integration is present at runtime. `IScopesStorage` is used to store BugTrack `Scopes` instances. `DefaultScopesStorage` will use a thread local variable to store the current threads' `Scopes` whereas `OtelContextScopesStorage` makes use of OpenTelemetry SDKs `Context`. BugTrack OpenTelemetry integrations configure OpenTelemetry to use `BugTrackOtelThreadLocalStorage` to customize restoring of the previous `Context`.
+
+OpenTelemetry SDK makes use of `io.opentelemetry.context.Scope` in `try-with-resources` statements that call `close` when a code block is finished. Without customization, it would refuse to restore the previous `Context` onto the `ThreadLocal` if the current state of the `ThreadLocal` isn't the same as the one this scope was created for. BugTrack changes this behaviour in `BugTrackScopeImpl` to restore the previous `Context` onto the `ThreadLocal` even if an inner `io.opentelemetry.context.Scope` wasn't properly cleaned up. Our thinking here is to prefer returning to a clean state as opposed to propagating the problem. The unclean state could happen, if `io.opentelemetry.context.Scope` isn't closed, e.g. when forgetting to put it in a `try-with-resources` statement and not calling `close` (e.g. not putting it in a `finally` block in that case).
+
+`BugTrackContextStorageProvider` looks for any other `ContextStorageProvider` and forwards to that to not override any customized `ContextStorage`. If no other provider is found, `BugTrackOtelThreadLocalStorage` is used.
+
+`SpanFactoryFactory` is used to configure BugTrack to use `com.ciplnew.bugtracking.opentelemetry.OtelSpanFactory` if the class is present at runtime. Reflection is used to search for it. If the class is not available, we fall back to `DefaultSpanFactory`.
+
+`DefaultSpanFactory` creates a `BugTrackTracer` instance when creating a transaction and spans are then created directly on the transaction via `startChild`.
+`OtelSpanFactory` instead creates an OpenTelemetry span and wraps it using `OtelTransactionSpanForwarder` to simulate a transaction. The `startChild` invocations on `OtelTransactionSpanForwarder` go through `OtelSpanFactory` again to create the child span.
+
+## Configuration
+
+We use `BugTrackAutoConfigurationCustomizerProvider` to configure OpenTelemetry for use with BugTrack and register required classes, hooks etc.
+
+## Span Processing
+
+Both BugTrack and OpenTelemetry API can be used to create spans. When using BugTrack API, `OtelSpanFactory` is used to indirectly create a OpenTelemetry span.
+Regardless of API used, when an OpenTelemetry span is created, it goes through `BugTrackSampler` for sampling and `OtelBugTrackSpanProcessor` for `Scopes` forking and ensuring the trace is continued.
+When BugTrack API is used, sampling is performed in `Scopes.createTransaction` before forwarding the call to `OtelSpanFactory`. The sampling decision and other sampling details are forwarded to `BugTrackSampler` and `OtelBugTrackSpanProcessor`.
+
+When a span is finished, regardless of whether BugTrack or OpenTelemetry API is used, it goes through `OtelBugTrackSpanProcessor` to set the end date and then through `BatchSpanProcessor` which will batch spans and then forward them to `BugTrackSpanExporter`.
+
+`BugTrackSpanExporter` collects spans, then structures them to create a transaction for the local root span and attaches child spans to form a span tree.
+Some OpenTelemetry attributes are transformed into their corresponding BugTrack data structure or format.
+
+After creating the transaction with child spans `BugTrackSpanExporter` uses BugTrack API to send the transaction to BugTrack. This API call however forces the use of `DefaultSpanFactory` in order to create the required BugTrack classes for sending and also to not create an infinite loop where any span created will cause a new span to be created recursively.
+
+## Troubleshooting
+
+To debug forking of `Scopes`, we added a reference to `parent` `Scopes` and a `creator` String to store the reason why `Scopes` were created or forked.
+
+# OTLP
+When using `bugtracking-opentelemetry-otlp`, BugTrack only loads trace ID and span ID from OpenTelemetry `Context` (via `OpenTelemetryOtlpEventProcessor`). BugTrack does not rely on OpenTelemetry `Context` for scope storage and propagation, instead relying on its `DefaultScopesStorage`.
+It is common to keep Performance in BugTrack SDK disabled since that part is taken over by OpenTelemetry.
+The `bugtracking-opentelemetry-otlp` module is not connected to the other `bugtracking-opentelemetry-*` modules but instead intended only when the goal is to run OpenTelemetry for creating spans and BugTrack for other products like errors, logs, metrics etc.
+The `bugtracking-opentelemetry-otlp-spring` module wraps `bugtracking-opentelemetry-otlp` and includes the OpenTelemetry Spring Boot starter for easier setup in Spring Boot applications.
+The OTLP module does not easily work with the OpenTelemetry agent as it would require customizing the agent.JAR in order to get the propagator loaded.

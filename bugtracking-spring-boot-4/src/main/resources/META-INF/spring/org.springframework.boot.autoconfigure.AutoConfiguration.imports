@@ -1,0 +1,5 @@
+com.ciplnew.bugtracking.spring.boot4.BugTrackAutoConfiguration
+com.ciplnew.bugtracking.spring.boot4.BugTrackProfilerAutoConfiguration
+com.ciplnew.bugtracking.spring.boot4.BugTrackLogbackAppenderAutoConfiguration
+com.ciplnew.bugtracking.spring.boot4.BugTrackLog4j2AppenderAutoConfiguration
+com.ciplnew.bugtracking.spring.boot4.BugTrackWebfluxAutoConfiguration

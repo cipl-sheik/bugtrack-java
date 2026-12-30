@@ -1,0 +1,5 @@
+com.ciplnew.bugtracking.spring.boot.jakarta.BugTrackAutoConfiguration
+com.ciplnew.bugtracking.spring.boot.jakarta.BugTrackProfilerAutoConfiguration
+com.ciplnew.bugtracking.spring.boot.jakarta.BugTrackLogbackAppenderAutoConfiguration
+com.ciplnew.bugtracking.spring.boot.jakarta.BugTrackLog4j2AppenderAutoConfiguration
+com.ciplnew.bugtracking.spring.boot.jakarta.BugTrackWebfluxAutoConfiguration

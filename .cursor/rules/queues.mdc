@@ -1,0 +1,82 @@
+---
+alwaysApply: false
+description: BugTrack Queues module and Java SDK queue tracing
+---
+# BugTrack Queues and Java SDK Queue Tracing
+
+## Product model
+
+BugTrack Queues is built from tracing data. SDKs mark queue work with queue-specific span operations and messaging span data so BugTrack can identify producers, consumers, destinations, latency, and failures.
+
+The important concepts are:
+- `queue.publish`: a span for enqueueing/publishing a message to a queue or topic.
+- `queue.process`: a transaction for processing a dequeued message.
+- Messaging span data, especially:
+  - `messaging.system` (for example `kafka`)
+  - `messaging.destination.name` (queue/topic name)
+  - `messaging.message.id`
+  - `messaging.message.retry.count`
+  - `messaging.message.body.size`
+  - `messaging.message.envelope.size`
+  - `messaging.message.receive.latency`
+- Distributed tracing headers (`bugtracking-trace` and `baggage`) link producer-side work to consumer-side processing.
+- Queue receive latency is the time a message spent waiting between publish/enqueue and processing. For Java Kafka, this comes from the `bugtracking-task-enqueued-time` header that the producer writes and the consumer reads.
+
+The Queues UI is not backed by a separate Java event type. The Java SDK contributes data through spans/transactions with the expected operations, trace context, statuses, and messaging attributes.
+
+## Java SDK implementation
+
+Queue tracing is opt-in. `BugTrackOptions.isEnableQueueTracing()` defaults to `false` and can be enabled with `setEnableQueueTracing(true)` or external config key `enable-queue-tracing` (`bugtracking.enable-queue-tracing` in Spring Boot). Captured queue spans/transactions still depend on tracing being enabled and sampled.
+
+Kafka support lives in `bugtracking-kafka`:
+- `BugTrackKafkaProducer.wrap(Producer)` wraps Kafka `Producer.send(...)` calls.
+  - Creates a `queue.publish` child span when there is an active span.
+  - Sets `messaging.system=kafka` and `messaging.destination.name=<topic>`.
+  - Injects `bugtracking-trace`, `baggage`, and `bugtracking-task-enqueued-time` headers.
+  - Still injects tracing/enqueued-time headers when queue tracing is enabled but there is no active span, so background producers can link to consumers.
+  - Finishes the span from the Kafka callback with `OK` or `INTERNAL_ERROR`.
+- `BugTrackKafkaConsumerTracing.withTracing(record, callback)` is the manual raw-Kafka consumer helper.
+  - Forks root scopes for the processing lifecycle and makes them current.
+  - Continues the trace from Kafka headers.
+  - Starts a `queue.process` transaction bound to scope when tracing is enabled.
+  - Sets Kafka messaging data, body size, retry count, and receive latency when available.
+  - Finishes with `OK` or `INTERNAL_ERROR` and never lets instrumentation failures break customer processing.
+
+Spring Kafka support lives in `bugtracking-spring`, `bugtracking-spring-jakarta`, and `bugtracking-spring-7`:
+- `BugTrackKafkaProducerBeanPostProcessor` installs a producer post-processor on `DefaultKafkaProducerFactory` and wraps created producers with `BugTrackKafkaProducer.wrap(...)`.
+- `BugTrackKafkaConsumerBeanPostProcessor` installs `BugTrackKafkaRecordInterceptor` on listener container factories.
+- `BugTrackKafkaRecordInterceptor` starts/finishes `queue.process` transactions around listener processing, continues traces from headers, forks scopes for the record lifecycle, and preserves any existing delegate interceptor.
+- Spring Boot auto-configuration registers both post-processors only when Spring Kafka and `bugtracking-kafka` are present and `bugtracking.enable-queue-tracing=true`.
+- Spring Boot queue auto-configuration is disabled when BugTrack OpenTelemetry integration classes are present to avoid duplicate Kafka instrumentation.
+
+## Trace origins and suppression
+
+Queue instrumentation sets span origins so it can be identified and suppressed with `ignoredSpanOrigins`:
+- Raw Kafka producer: `auto.queue.kafka.producer`
+- Raw Kafka consumer helper: `manual.queue.kafka.consumer`
+- Spring Kafka producer: `auto.queue.spring.kafka.producer`, `auto.queue.spring_jakarta.kafka.producer`, `auto.queue.spring7.kafka.producer`
+- Spring Kafka consumer: `auto.queue.spring.kafka.consumer`, `auto.queue.spring_jakarta.kafka.consumer`, `auto.queue.spring7.kafka.consumer`
+
+## Files to inspect when changing queue tracing
+
+- Core option and conventions:
+  - `bugtracking/src/main/java/com/ciplnew/bugtracking/BugTrackOptions.java`
+  - `bugtracking/src/main/java/com/ciplnew/bugtracking/ExternalOptions.java`
+  - `bugtracking/src/main/java/com/ciplnew/bugtracking/SpanDataConvention.java`
+- Raw Kafka:
+  - `bugtracking-kafka/src/main/java/com/ciplnew/bugtracking/kafka/BugTrackKafkaProducer.java`
+  - `bugtracking-kafka/src/main/java/com/ciplnew/bugtracking/kafka/BugTrackKafkaConsumerTracing.java`
+  - `bugtracking-kafka/src/test/kotlin/com/ciplnew/bugtracking/kafka/*Test.kt`
+- Spring Kafka:
+  - `bugtracking-spring*/src/main/java/com/ciplnew/bugtracking/**/kafka/*`
+  - `bugtracking-spring*/src/test/kotlin/com/ciplnew/bugtracking/**/kafka/*Test.kt`
+  - `bugtracking-spring-boot*/src/main/java/com/ciplnew/bugtracking/**/BugTrackAutoConfiguration.java`
+  - `bugtracking-spring-boot*/src/test/kotlin/com/ciplnew/bugtracking/**/BugTrackKafkaAutoConfigurationTest.kt`
+
+## Related rules
+
+Also fetch:
+- `options` when changing `enableQueueTracing` or configuration surfaces.
+- `scopes` when changing consumer scope forking/lifecycle.
+- `opentelemetry` when changing coexistence with OTel auto-instrumentation.
+- `api` when changing public Kafka APIs or option methods.

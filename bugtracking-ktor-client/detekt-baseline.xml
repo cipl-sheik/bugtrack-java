@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>MagicNumber:BugTrackKtorClientUtils.kt$BugTrackKtorClientUtils$1000L</ID>
+    <ID>MaxLineLength:BugTrackKtorClientPluginTest.kt$BugTrackKtorClientPluginTest$fun</ID>
+    <ID>TooGenericExceptionCaught:BugTrackKtorClientPlugin.kt$t: Throwable</ID>
+    <ID>UnusedParameter:BugTrackKtorClientPluginTest.kt$BugTrackKtorClientPluginTest.Fixture$beforeSpan: BugTrackKtorClientPluginConfig.BeforeSpanCallback? = null</ID>
+    <ID>WildcardImport:BugTrackKtorClientPlugin.kt$import io.ktor.client.plugins.api.*</ID>
+    <ID>WildcardImport:BugTrackKtorClientPlugin.kt$import io.ktor.client.request.*</ID>
+    <ID>WildcardImport:BugTrackKtorClientPlugin.kt$import io.ktor.client.statement.*</ID>
+    <ID>WildcardImport:BugTrackKtorClientPlugin.kt$import io.ktor.util.*</ID>
+    <ID>WildcardImport:BugTrackKtorClientPlugin.kt$import io.ktor.util.pipeline.*</ID>
+  </CurrentIssues>
+</SmellBaseline>

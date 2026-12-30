@@ -1,0 +1,10 @@
+public final class com/ciplnew/bugtracking/openfeature/BuildConfig {
+	public static final field BUGTRACK_OPENFEATURE_SDK_NAME Ljava/lang/String;
+	public static final field VERSION_NAME Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/openfeature/BugTrackOpenFeatureHook : dev/openfeature/sdk/BooleanHook {
+	public fun <init> ()V
+	public fun after (Ldev/openfeature/sdk/HookContext;Ldev/openfeature/sdk/FlagEvaluationDetails;Ljava/util/Map;)V
+}
+

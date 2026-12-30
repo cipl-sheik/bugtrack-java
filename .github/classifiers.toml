@@ -1,0 +1,71 @@
+# getbugtracking/bugtracking-java f56ca2a589ade86046136e68686ed0412c3bc3f3
+
+rubric = "sdk"
+
+# The version catalog pins the dependencies every module is built with.
+[[area]]
+paths = ["bugtracking/**", "gradle/libs.versions.toml"]
+families = ["server", "mobile-native"]
+shared_core = true
+
+[[area]]
+paths = ["bugtracking-android*/**", "bugtracking-compose/**", "bugtracking-launchdarkly-android/**"]
+families = ["mobile-native"]
+
+[[area]]
+paths = [
+  "bugtracking-spring*/**", "bugtracking-servlet*/**", "bugtracking-jdbc/**", "bugtracking-jul/**", "bugtracking-log4j2/**",
+  "bugtracking-logback/**", "bugtracking-graphql*/**", "bugtracking-kafka/**", "bugtracking-jcache/**", "bugtracking-quartz/**",
+  "bugtracking-reactor/**", "bugtracking-openfeign/**", "bugtracking-openfeature/**", "bugtracking-opentelemetry/**",
+  "bugtracking-apache-http-client*/**", "bugtracking-async-profiler/**", "bugtracking-launchdarkly-server/**",
+]
+families = ["server"]
+
+[[area]]
+paths = [
+  "bugtracking-okhttp/**", "bugtracking-apollo*/**", "bugtracking-kotlin-extensions/**", "bugtracking-ktor-client/**",
+  "bugtracking-spotlight/**",
+]
+families = ["server", "mobile-native"]
+
+[[kind]]
+paths = ["**/api/*.api", "**/api/**/*.api"]
+kind = "public-api-record"
+
+[[kind]]
+paths = ["bugtracking-samples/**"]
+kind = "samples"
+
+[[kind]]
+# Anchored to the Gradle modules' own source sets, so a test-named directory
+# planted inside src/main is not read as a test. bugtracking-test-support is an unpublished
+# module of test helpers that the other modules' tests depend on.
+paths = [
+  "*/src/test/**", "*/src/*Test*/**", "*/src/agentFixture/**", "bugtracking-opentelemetry/*/src/test/**",
+  "bugtracking-android-integration-tests/**", "bugtracking-test-support/**",
+]
+kind = "tests"
+
+[[kind]]
+paths = [
+  "**/build.gradle.kts", "**/build.gradle", "**/settings.gradle.kts", "**/gradle.properties",
+  "**/gradlew", "**/gradlew.bat", "**/gradle/**", "buildSrc/**", "build-logic/**", "scripts/**",
+  ".mvn/**", ".sauce/**", ".fossa.yml", "**/*.pro", "debug.keystore", "bugtracking.properties",
+  "bugtracking-bom/**", "bugtracking-*/*.properties",
+]
+kind = "build-release"
+
+[[kind]]
+paths = ["gradle/libs.versions.toml", "gradle/spring-boot-*-versions.json"]
+kind = "dependencies"
+
+[[kind]]
+paths = ["develop-docs/**"]
+kind = "docs"
+
+[[kind]]
+paths = [
+  "detekt.yml", "*/detekt-baseline.xml", "agents.toml",
+  ".git-blame-ignore-revs",
+]
+kind = "dev-tooling"

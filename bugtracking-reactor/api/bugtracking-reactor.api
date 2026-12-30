@@ -1,0 +1,26 @@
+public final class com/ciplnew/bugtracking/reactor/BuildConfig {
+	public static final field BUGTRACK_REACTOR_SDK_NAME Ljava/lang/String;
+	public static final field VERSION_NAME Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/reactor/BugTrackReactorThreadLocalAccessor : io/micrometer/context/ThreadLocalAccessor {
+	public static final field KEY Ljava/lang/String;
+	public fun <init> ()V
+	public fun getValue ()Lcom/ciplnew/bugtracking/IScopes;
+	public synthetic fun getValue ()Ljava/lang/Object;
+	public fun key ()Ljava/lang/Object;
+	public fun reset ()V
+	public fun setValue (Lcom/ciplnew/bugtracking/IScopes;)V
+	public synthetic fun setValue (Ljava/lang/Object;)V
+}
+
+public class com/ciplnew/bugtracking/reactor/BugTrackReactorUtils {
+	public fun <init> ()V
+	public static fun withBugTrack (Lreactor/core/publisher/Flux;)Lreactor/core/publisher/Flux;
+	public static fun withBugTrack (Lreactor/core/publisher/Mono;)Lreactor/core/publisher/Mono;
+	public static fun withBugTrackForkedRoots (Lreactor/core/publisher/Flux;)Lreactor/core/publisher/Flux;
+	public static fun withBugTrackForkedRoots (Lreactor/core/publisher/Mono;)Lreactor/core/publisher/Mono;
+	public static fun withBugTrackScopes (Lreactor/core/publisher/Flux;Lcom/ciplnew/bugtracking/IScopes;)Lreactor/core/publisher/Flux;
+	public static fun withBugTrackScopes (Lreactor/core/publisher/Mono;Lcom/ciplnew/bugtracking/IScopes;)Lreactor/core/publisher/Mono;
+}
+

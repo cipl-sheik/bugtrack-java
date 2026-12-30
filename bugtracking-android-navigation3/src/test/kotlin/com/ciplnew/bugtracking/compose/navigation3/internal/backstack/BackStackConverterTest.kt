@@ -1,0 +1,648 @@
+package com.ciplnew.bugtracking.compose.navigation3.internal.backstack
+
+import androidx.compose.runtime.mutableStateMapOf
+import androidx.compose.runtime.snapshots.Snapshot
+import com.google.common.truth.Truth.assertThat
+import com.ciplnew.bugtracking.ILogger
+import com.ciplnew.bugtracking.JsonSerializer
+import com.ciplnew.bugtracking.BugTrackLevel.WARNING
+import com.ciplnew.bugtracking.BugTrackOptions
+import com.ciplnew.bugtracking.compose.navigation3.BackStackEntryMapper
+import com.ciplnew.bugtracking.compose.navigation3.BugTrackBackStackEntry
+import com.ciplnew.bugtracking.compose.navigation3.internal.backstack.BackStackConverter.RetentionPolicy
+import com.ciplnew.bugtracking.compose.navigation3.internal.backstack.kotlinx.KotlinxBackStackEntryMapper
+import com.ciplnew.bugtracking.compose.navigation3.internal.contract.ArgumentDropReason
+import com.ciplnew.bugtracking.compose.navigation3.internal.contract.UNKNOWN_ENTRY_NAME
+import com.ciplnew.bugtracking.compose.navigation3.internal.contract.UnknownEntryReason
+import java.io.StringWriter
+import kotlin.test.assertFailsWith
+import org.junit.Test
+import org.mockito.kotlin.any
+import org.mockito.kotlin.clearInvocations
+import org.mockito.kotlin.eq
+import org.mockito.kotlin.mock
+import org.mockito.kotlin.never
+import org.mockito.kotlin.times
+import org.mockito.kotlin.verify
+import org.mockito.kotlin.verifyNoInteractions
+
+@Suppress("LargeClass")
+class BackStackConverterTest {
+
+  private data class HomeScreen(val id: String = "home")
+
+  private data class ProfileScreen(val userId: String, val marketingId: String = "marketing_id")
+
+  private data class ProductScreen(val productId: String)
+
+  private data class SettingsScreen(val section: String)
+
+  private enum class PrivacyMode {
+    PUBLIC,
+    PRIVATE,
+  }
+
+  private val logger = mock<ILogger>()
+
+  private val defaultEntryMapper =
+    BackStackEntryMapper<Any> { entry ->
+      BugTrackBackStackEntry(entry::class.simpleName ?: "<unknown>")
+    }
+
+  @Test
+  fun `convert() - returns normalized back stack entries`() {
+    val converter =
+      newConverter(
+        entryMapper = { entry ->
+          entryInfo(
+            entry,
+            when (entry) {
+              is HomeScreen -> mapOf("renamedId" to entry.id)
+              is ProfileScreen -> mapOf("userId" to entry.userId)
+              is SettingsScreen -> emptyMap()
+              else -> emptyMap()
+            },
+          )
+        },
+      )
+
+    val routes =
+      converter.convert(
+        listOf(
+          SettingsScreen(section = "privacy"),
+          ProfileScreen(userId = "123", marketingId = "987"),
+          HomeScreen(id = "home"),
+        ),
+        RetentionPolicy.KEEP_FIRST,
+      )
+
+    assertThat(routes)
+      .containsExactly(
+        NormalizedBugTrackBackStackEntry(name = "/SettingsScreen"),
+        NormalizedBugTrackBackStackEntry(
+          name = "/ProfileScreen",
+          arguments = mapOf("userId" to "123"),
+        ),
+        NormalizedBugTrackBackStackEntry(
+          name = "/HomeScreen",
+          arguments = mapOf("renamedId" to "home"),
+        ),
+      )
+      .inOrder()
+  }
+
+  @Test
+  fun `convert() - with KEEP_FIRST returns entries in back stack order`() {
+    val converter = newConverter()
+
+    val routes =
+      converter.convert(
+        listOf(SettingsScreen("privacy"), ProfileScreen("123"), HomeScreen()),
+        RetentionPolicy.KEEP_FIRST,
+      )
+
+    assertThat(routes)
+      .containsExactly(
+        NormalizedBugTrackBackStackEntry("/SettingsScreen"),
+        NormalizedBugTrackBackStackEntry("/ProfileScreen"),
+        NormalizedBugTrackBackStackEntry("/HomeScreen"),
+      )
+      .inOrder()
+  }
+
+  @Test
+  fun `convert() - with KEEP_LAST returns entries in back stack order`() {
+    val converter = newConverter()
+
+    val routes =
+      converter.convert(
+        listOf(SettingsScreen("privacy"), ProfileScreen("123"), HomeScreen()),
+        RetentionPolicy.KEEP_LAST,
+      )
+
+    assertThat(routes)
+      .containsExactly(
+        NormalizedBugTrackBackStackEntry("/SettingsScreen"),
+        NormalizedBugTrackBackStackEntry("/ProfileScreen"),
+        NormalizedBugTrackBackStackEntry("/HomeScreen"),
+      )
+      .inOrder()
+  }
+
+  @Test
+  fun `convert() - returns an empty list if provided back stack is empty`() {
+    val converter = newConverter()
+
+    assertThat(converter.convert(emptyList(), RetentionPolicy.KEEP_FIRST)).isEmpty()
+  }
+
+  @Test
+  fun `convert() - trims mapper name`() {
+    val converter = newConverter(entryMapper = { BugTrackBackStackEntry(name = "  /profile ") })
+
+    assertThat(converter.convert(ProfileScreen("123")))
+      .isEqualTo(NormalizedBugTrackBackStackEntry(name = "/profile"))
+  }
+
+  @Test
+  fun `convert() - adds leading slash to mapper name if absent`() {
+    val converter = newConverter(entryMapper = { BugTrackBackStackEntry(name = "profile") })
+
+    assertThat(converter.convert(ProfileScreen("123")))
+      .isEqualTo(NormalizedBugTrackBackStackEntry(name = "/profile"))
+  }
+
+  @Test
+  fun `convert() - preserves leading slash in mapper name if already present`() {
+    val converter = newConverter(entryMapper = { BugTrackBackStackEntry(name = "/profile") })
+
+    assertThat(converter.convert(ProfileScreen("123")))
+      .isEqualTo(NormalizedBugTrackBackStackEntry(name = "/profile"))
+  }
+
+  @Test
+  fun `convert() - returns a named entry without an unknown entry reason if mapper returns a name`() {
+    val converter = newConverter()
+
+    assertThat(converter.convert(HomeScreen()).unknownEntryReason).isNull()
+  }
+
+  @Test
+  fun `convert() - returns unknown name with the blank name reason and arguments if mapper name is blank`() {
+    val converter =
+      newConverter(entryMapper = { BugTrackBackStackEntry("   ", mapOf("userId" to "123")) })
+
+    assertThat(converter.convert(HomeScreen()))
+      .isEqualTo(
+        NormalizedBugTrackBackStackEntry(
+          name = "/unknown",
+          arguments = mapOf("userId" to "123"),
+          unknownEntryReason = UnknownEntryReason.BLANK_NAME,
+        ),
+      )
+    verify(logger)
+      .log(
+        eq(WARNING),
+        eq(BLANK_NAME_WARNING),
+      )
+  }
+
+  @Test
+  fun `convert() - returns the reason arguments were dropped if mapper name is blank`() {
+    val converter =
+      newConverter(
+        entryMapper = { BugTrackBackStackEntry("   ", mapOf("values" to List(999) { it })) },
+      )
+
+    assertThat(converter.convert(HomeScreen()))
+      .isEqualTo(
+        NormalizedBugTrackBackStackEntry(
+          name = "/unknown",
+          argumentDropReason = ArgumentDropReason.MAX_COUNT,
+          unknownEntryReason = UnknownEntryReason.BLANK_NAME,
+        ),
+      )
+  }
+
+  @Test
+  fun `convert() - logs the blank name warning once per back stack update`() {
+    val converter = newConverter(entryMapper = { BugTrackBackStackEntry("   ") })
+
+    converter.convert(listOf(HomeScreen(), ProfileScreen("123")), RetentionPolicy.KEEP_FIRST)
+
+    verify(logger, times(1)).log(eq(WARNING), eq(BLANK_NAME_WARNING))
+  }
+
+  @Test
+  fun `convert() - logs the blank name warning again in a later back stack update`() {
+    val converter = newConverter(entryMapper = { BugTrackBackStackEntry("   ") })
+    converter.convert(HomeScreen())
+    clearInvocations(logger)
+
+    converter.convert(HomeScreen())
+
+    verify(logger, times(1)).log(eq(WARNING), eq(BLANK_NAME_WARNING))
+  }
+
+  @Test
+  fun `convert() - returns unknown name with the entry mapper's unknown entry reason if mapper returns null`() {
+    val converter =
+      newConverter(
+        entryMapper = { null },
+        builtInUnknownEntryReason = { UnknownEntryReason.ENTRY_NOT_ANNOTATED },
+      )
+
+    assertThat(converter.convert(ProductScreen("sku-1")))
+      .isEqualTo(
+        NormalizedBugTrackBackStackEntry(
+          UNKNOWN_ENTRY_NAME,
+          unknownEntryReason = UnknownEntryReason.ENTRY_NOT_ANNOTATED,
+        ),
+      )
+  }
+
+  @Test
+  fun `convert() - logs nothing if mapper returns null`() {
+    val converter =
+      newConverter(
+        entryMapper = { null },
+        builtInUnknownEntryReason = { entry ->
+          if (entry is ProductScreen) UnknownEntryReason.ENTRY_NOT_ANNOTATED else null
+        },
+      )
+
+    converter.convert(listOf(ProductScreen("sku-1"), HomeScreen()), RetentionPolicy.KEEP_FIRST)
+
+    verifyNoInteractions(logger)
+  }
+
+  @Test
+  fun `convert() - returns unknown name with the mapping failed reason and no arguments if mapper throws`() {
+    val converter = newConverter(entryMapper = { error("boom") })
+
+    assertThat(converter.convert(HomeScreen()))
+      .isEqualTo(
+        NormalizedBugTrackBackStackEntry(
+          UNKNOWN_ENTRY_NAME,
+          unknownEntryReason = UnknownEntryReason.MAPPING_FAILED,
+        ),
+      )
+    verify(logger)
+      .log(
+        eq(WARNING),
+        eq(MAPPER_FAILURE_WARNING),
+        any<Throwable>(),
+      )
+  }
+
+  @Test
+  fun `convert() - returns each entry's own result if mapper outcomes differ within one back stack update`() {
+    val converter =
+      newConverter(
+        entryMapper = { entry ->
+          when (entry) {
+            is HomeScreen -> BugTrackBackStackEntry("Home")
+            is SettingsScreen -> error("boom")
+            is ProductScreen -> BugTrackBackStackEntry(" ")
+            else -> null
+          }
+        },
+        builtInUnknownEntryReason = { entry ->
+          if (entry is ProfileScreen) null else UnknownEntryReason.ENTRY_NOT_ANNOTATED
+        },
+      )
+
+    val routes =
+      converter.convert(
+        listOf(
+          PrivacyMode.PRIVATE,
+          SettingsScreen("privacy"),
+          ProfileScreen("123"),
+          ProductScreen("sku-1"),
+          HomeScreen(),
+        ),
+        RetentionPolicy.KEEP_FIRST,
+      )
+
+    assertThat(routes.map { it.name to it.unknownEntryReason })
+      .containsExactly(
+        UNKNOWN_ENTRY_NAME to UnknownEntryReason.ENTRY_NOT_ANNOTATED,
+        UNKNOWN_ENTRY_NAME to UnknownEntryReason.MAPPING_FAILED,
+        UNKNOWN_ENTRY_NAME to UnknownEntryReason.UNMAPPED,
+        UNKNOWN_ENTRY_NAME to UnknownEntryReason.BLANK_NAME,
+        "/Home" to null,
+      )
+      .inOrder()
+  }
+
+  @Test
+  fun `convert() - logs the mapper failure warning once per back stack update`() {
+    val converter = newConverter(entryMapper = { error("boom") })
+
+    converter.convert(listOf(HomeScreen(), ProfileScreen("123")), RetentionPolicy.KEEP_FIRST)
+
+    verify(logger, times(1)).log(eq(WARNING), eq(MAPPER_FAILURE_WARNING), any<Throwable>())
+  }
+
+  @Test
+  fun `convert() - logs the mapper failure warning again in a later back stack update`() {
+    val converter = newConverter(entryMapper = { error("boom") })
+    converter.convert(HomeScreen())
+    clearInvocations(logger)
+
+    converter.convert(HomeScreen())
+
+    verify(logger, times(1)).log(eq(WARNING), eq(MAPPER_FAILURE_WARNING), any<Throwable>())
+  }
+
+  @Test
+  fun `convert() - rethrows fatal errors thrown by the mapper`() {
+    val converter = newConverter(entryMapper = { throw StackOverflowError("fatal") })
+
+    assertFailsWith<StackOverflowError> { converter.convert(HomeScreen()) }
+    verify(logger, never()).log(eq(WARNING), eq(MAPPER_FAILURE_WARNING), any<Throwable>())
+  }
+
+  @Test
+  fun `convert() - returns the mapper's arguments sanitized`() {
+    val converter =
+      newConverter(
+        entryMapper = { entry ->
+          entryInfo(entry, mapOf("mode" to PrivacyMode.PRIVATE, "ids" to intArrayOf(1, 2)))
+        },
+      )
+
+    assertThat(converter.convert(HomeScreen()).arguments)
+      .isEqualTo(mapOf("mode" to "PRIVATE", "ids" to listOf(1, 2)))
+  }
+
+  @Test
+  fun `convert() - returns empty arguments if mapper omits them`() {
+    val converter = newConverter()
+
+    assertThat(converter.convert(HomeScreen()).arguments).isEmpty()
+  }
+
+  @Test
+  fun `convert() - with KEEP_FIRST preserves arguments nearest index zero when sanitization budget is exceeded`() {
+    val first = SettingsScreen("privacy")
+    val middle = ProfileScreen("123")
+    val last = HomeScreen()
+    val converter =
+      newConverter(
+        entryMapper = { key ->
+          entryInfo(
+            key,
+            when (key) {
+              is SettingsScreen -> mapOf("section" to key.section)
+              is ProfileScreen -> mapOf("values" to List(999) { it })
+              is HomeScreen -> mapOf("home" to true)
+              else -> emptyMap()
+            },
+          )
+        },
+      )
+
+    val routes = converter.convert(listOf(first, middle, last), RetentionPolicy.KEEP_FIRST)
+
+    assertThat(routes)
+      .containsExactly(
+        NormalizedBugTrackBackStackEntry(
+          "/SettingsScreen",
+          arguments = mapOf("section" to "privacy"),
+        ),
+        NormalizedBugTrackBackStackEntry(
+          "/ProfileScreen",
+          argumentDropReason = ArgumentDropReason.MAX_COUNT,
+        ),
+        NormalizedBugTrackBackStackEntry(
+          "/HomeScreen",
+          argumentDropReason = ArgumentDropReason.MAX_COUNT,
+        ),
+      )
+      .inOrder()
+  }
+
+  @Test
+  fun `convert() - with KEEP_LAST preserves arguments nearest lastIndex when sanitization budget is exceeded`() {
+    val first = HomeScreen()
+    val middle = ProfileScreen("123")
+    val last = SettingsScreen("privacy")
+    val converter =
+      newConverter(
+        entryMapper = { key ->
+          entryInfo(
+            key,
+            when (key) {
+              is HomeScreen -> mapOf("home" to true)
+              is ProfileScreen -> mapOf("values" to List(999) { it })
+              is SettingsScreen -> mapOf("section" to key.section)
+              else -> emptyMap()
+            },
+          )
+        },
+      )
+
+    val routes = converter.convert(listOf(first, middle, last), RetentionPolicy.KEEP_LAST)
+
+    assertThat(routes)
+      .containsExactly(
+        NormalizedBugTrackBackStackEntry(
+          "/HomeScreen",
+          argumentDropReason = ArgumentDropReason.MAX_COUNT,
+        ),
+        NormalizedBugTrackBackStackEntry(
+          "/ProfileScreen",
+          argumentDropReason = ArgumentDropReason.MAX_COUNT,
+        ),
+        NormalizedBugTrackBackStackEntry(
+          "/SettingsScreen",
+          arguments = mapOf("section" to "privacy"),
+        ),
+      )
+      .inOrder()
+  }
+
+  @Test
+  fun `convert() - with KEEP_FIRST treats entries as distinct by position even if structurally equal`() {
+    val first = ProductScreen("sku-1")
+    val middle = ProfileScreen("123")
+    val last = ProductScreen("sku-1")
+    val converter =
+      newConverter(
+        entryMapper = { entry ->
+          entryInfo(
+            entry,
+            when (entry) {
+              is ProductScreen -> mapOf("productId" to entry.productId)
+              is ProfileScreen -> mapOf("values" to List(999) { it })
+              else -> emptyMap()
+            },
+          )
+        },
+      )
+
+    val routes = converter.convert(listOf(first, middle, last), RetentionPolicy.KEEP_FIRST)
+
+    assertThat(routes)
+      .containsExactly(
+        NormalizedBugTrackBackStackEntry("/ProductScreen", arguments = mapOf("productId" to "sku-1")),
+        NormalizedBugTrackBackStackEntry(
+          "/ProfileScreen",
+          argumentDropReason = ArgumentDropReason.MAX_COUNT,
+        ),
+        NormalizedBugTrackBackStackEntry(
+          "/ProductScreen",
+          argumentDropReason = ArgumentDropReason.MAX_COUNT,
+        ),
+      )
+      .inOrder()
+  }
+
+  @Test
+  fun `convert() - with KEEP_LAST treats entries as distinct by position even if structurally equal`() {
+    val first = ProductScreen("sku-1")
+    val middle = ProfileScreen("123")
+    val last = ProductScreen("sku-1")
+    val converter =
+      newConverter(
+        entryMapper = { entry ->
+          entryInfo(
+            entry,
+            when (entry) {
+              is ProductScreen -> mapOf("productId" to entry.productId)
+              is ProfileScreen -> mapOf("values" to List(999) { it })
+              else -> emptyMap()
+            },
+          )
+        },
+      )
+
+    val routes = converter.convert(listOf(first, middle, last), RetentionPolicy.KEEP_LAST)
+
+    assertThat(routes)
+      .containsExactly(
+        NormalizedBugTrackBackStackEntry(
+          "/ProductScreen",
+          argumentDropReason = ArgumentDropReason.MAX_COUNT,
+        ),
+        NormalizedBugTrackBackStackEntry(
+          "/ProfileScreen",
+          argumentDropReason = ArgumentDropReason.MAX_COUNT,
+        ),
+        NormalizedBugTrackBackStackEntry("/ProductScreen", arguments = mapOf("productId" to "sku-1")),
+      )
+      .inOrder()
+  }
+
+  @Test
+  fun `convert() - starts each back stack update with a fresh argument budget`() {
+    val converter =
+      newConverter(entryMapper = { entry -> entryInfo(entry, mapOf("values" to List(150) { it })) })
+
+    converter.convert(HomeScreen())
+    val entry = converter.convert(HomeScreen())
+
+    assertThat(entry.arguments).isEqualTo(mapOf("values" to List(150) { it }))
+    assertThat(entry.argumentDropReason).isNull()
+  }
+
+  @Test
+  fun `convert() - hides state reads during argument sanitization from snapshot observation`() {
+    val arguments = mutableStateMapOf<String, Any?>("state" to "value")
+    val converter = newConverter(entryMapper = { entry -> entryInfo(entry, arguments) })
+    val observedReads = mutableListOf<Any>()
+    val snapshot = Snapshot.takeSnapshot(readObserver = { observedReads += it })
+
+    val converted =
+      try {
+        snapshot.enter { converter.convert(HomeScreen()) }
+      } finally {
+        snapshot.dispose()
+      }
+
+    assertThat(converted.arguments).isEqualTo(mapOf("state" to "value"))
+    assertThat(observedReads).isEmpty()
+  }
+
+  @Test
+  fun `convert() - logs the unsupported value warning again in a later back stack update`() {
+    class OpaqueValue {
+      override fun toString(): String = "opaque-value"
+    }
+
+    val converter =
+      newConverter(entryMapper = { entry -> entryInfo(entry, mapOf("bad" to OpaqueValue())) })
+
+    converter.convert(HomeScreen())
+    clearInvocations(logger)
+
+    converter.convert(HomeScreen())
+
+    verify(logger, times(1))
+      .log(
+        eq(WARNING),
+        eq(UNSUPPORTED_VALUE_WARNING),
+        eq("OpaqueValue"),
+      )
+  }
+
+  @Test
+  fun `serialization integration - non-finite number arguments serialize to valid JSON through JsonSerializer`() {
+    val converter =
+      newConverter(
+        entryMapper = { entry ->
+          entryInfo(
+            entry,
+            mapOf(
+              "price" to Double.NaN,
+              "limits" to floatArrayOf(Float.POSITIVE_INFINITY, Float.NEGATIVE_INFINITY),
+            ),
+          )
+        },
+      )
+    val serializedEntry = converter.convert(HomeScreen()).serialize()
+    val json = StringWriter()
+
+    JsonSerializer(BugTrackOptions()).serialize(serializedEntry, json)
+
+    assertThat(json.toString())
+      .isEqualTo(
+        """{"entry":"/HomeScreen","entry_arguments":{"price":"NaN","limits":["Infinity","-Infinity"]}}""",
+      )
+  }
+
+  @Test
+  fun `built-in mapper integration - a custom mapper passing on the kotlinx mapper's null gets that mapper's reason`() {
+    val kotlinxMapper = KotlinxBackStackEntryMapper(logger = { logger })
+    val converter =
+      newConverter(
+        entryMapper = { entry ->
+          if (entry is HomeScreen) BugTrackBackStackEntry("Home") else kotlinxMapper.map(entry)
+        },
+        builtInUnknownEntryReason = kotlinxMapper::unknownEntryReason,
+      )
+
+    val routes =
+      converter.convert(listOf(HomeScreen(), ProductScreen("sku-1")), RetentionPolicy.KEEP_FIRST)
+
+    assertThat(routes)
+      .containsExactly(
+        NormalizedBugTrackBackStackEntry("/Home"),
+        NormalizedBugTrackBackStackEntry(
+          UNKNOWN_ENTRY_NAME,
+          unknownEntryReason = UnknownEntryReason.ENTRY_NOT_ANNOTATED,
+        ),
+      )
+      .inOrder()
+  }
+
+  private fun newConverter(
+    entryMapper: BackStackEntryMapper<Any> = defaultEntryMapper,
+    builtInUnknownEntryReason: (Any) -> UnknownEntryReason? = { null },
+  ): BackStackConverter<Any> =
+    BackStackConverter(
+      entryMapper =
+        ForwardingBackStackEntryMapper(
+          currentMapper = { entryMapper },
+          builtInUnknownEntryReason = builtInUnknownEntryReason,
+        ),
+      logger = logger,
+    )
+
+  private fun entryInfo(entry: Any, arguments: Map<String, Any?>? = null): BugTrackBackStackEntry =
+    BugTrackBackStackEntry(entry::class.simpleName ?: "<unknown>", arguments)
+
+  private fun BackStackConverter<Any>.convert(entry: Any): NormalizedBugTrackBackStackEntry =
+    convert(listOf(entry), RetentionPolicy.KEEP_FIRST).single()
+
+  private companion object {
+    const val BLANK_NAME_WARNING =
+      "Nav3 backStackEntryMapper returned a blank name. Using /unknown."
+    const val MAPPER_FAILURE_WARNING =
+      "Nav3 backStackEntryMapper threw. Using /unknown without arguments."
+    const val UNSUPPORTED_VALUE_WARNING =
+      "Nav3 argument type %s is unsupported. Using toString(). Return scalars, enums, maps, " +
+        "collections, or arrays from BackStackEntryMapper."
+  }
+}

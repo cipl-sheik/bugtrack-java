@@ -1,0 +1,10 @@
+public final class com/ciplnew/bugtracking/asyncprofiler/BuildConfig {
+	public static final field BUGTRACK_ASYNC_PROFILER_SDK_NAME Ljava/lang/String;
+	public static final field VERSION_NAME Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/asyncprofiler/provider/AsyncProfilerProfileConverterProvider$AsyncProfilerProfileConverter : com/ciplnew/bugtracking/IProfileConverter {
+	public fun <init> ()V
+	public fun convertFromFile (Ljava/lang/String;)Lcom/ciplnew/bugtracking/protocol/profiling/BugTrackProfile;
+}
+

@@ -1,0 +1,24 @@
+public final class com/ciplnew/bugtracking/graphql/BuildConfig {
+	public static final field BUGTRACK_GRAPHQL_SDK_NAME Ljava/lang/String;
+	public static final field VERSION_NAME Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/graphql/BugTrackInstrumentation : graphql/execution/instrumentation/SimpleInstrumentation {
+	public static final field BUGTRACK_EXCEPTIONS_CONTEXT_KEY Ljava/lang/String;
+	public static final field BUGTRACK_SCOPES_CONTEXT_KEY Ljava/lang/String;
+	public fun <init> (Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback;Lcom/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler;Lcom/ciplnew/bugtracking/graphql/ExceptionReporter;Ljava/util/List;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback;Lcom/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler;Lcom/ciplnew/bugtracking/graphql/ExceptionReporter;Ljava/util/List;Z)V
+	public fun <init> (Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback;Lcom/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler;Z)V
+	public fun <init> (Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback;Lcom/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler;ZLjava/util/List;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback;Lcom/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler;ZLjava/util/List;Z)V
+	public fun <init> (Lcom/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler;Z)V
+	public fun beginExecuteOperation (Lgraphql/execution/instrumentation/parameters/InstrumentationExecuteOperationParameters;)Lgraphql/execution/instrumentation/InstrumentationContext;
+	public fun beginExecution (Lgraphql/execution/instrumentation/parameters/InstrumentationExecutionParameters;)Lgraphql/execution/instrumentation/InstrumentationContext;
+	public fun createState ()Lgraphql/execution/instrumentation/InstrumentationState;
+	public fun instrumentDataFetcher (Lgraphql/schema/DataFetcher;Lgraphql/execution/instrumentation/parameters/InstrumentationFieldFetchParameters;)Lgraphql/schema/DataFetcher;
+	public fun instrumentExecutionResult (Lgraphql/ExecutionResult;Lgraphql/execution/instrumentation/parameters/InstrumentationExecutionParameters;)Ljava/util/concurrent/CompletableFuture;
+}
+
+public abstract interface class com/ciplnew/bugtracking/graphql/BugTrackInstrumentation$BeforeSpanCallback : com/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback {
+}
+

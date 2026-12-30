@@ -1,0 +1,50 @@
+public final class com/ciplnew/bugtracking/graphql/BuildConfig {
+	public static final field BUGTRACK_GRAPHQL_SDK_NAME Ljava/lang/String;
+	public static final field VERSION_NAME Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/graphql/ExceptionReporter$ExceptionDetails {
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;Lgraphql/execution/instrumentation/parameters/InstrumentationExecutionParameters;Z)V
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;Lgraphql/schema/DataFetchingEnvironment;Z)V
+	public fun getHub ()Lcom/ciplnew/bugtracking/IScopes;
+	public fun getQuery ()Ljava/lang/String;
+	public fun getScopes ()Lcom/ciplnew/bugtracking/IScopes;
+	public fun getVariables ()Ljava/util/Map;
+	public fun isSubscription ()Z
+}
+
+public final class com/ciplnew/bugtracking/graphql/BugTrackGenericDataFetcherExceptionHandler : graphql/execution/DataFetcherExceptionHandler {
+	public fun <init> (Lgraphql/execution/DataFetcherExceptionHandler;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;Lgraphql/execution/DataFetcherExceptionHandler;)V
+	public fun handleException (Lgraphql/execution/DataFetcherExceptionHandlerParameters;)Ljava/util/concurrent/CompletableFuture;
+	public fun onException (Lgraphql/execution/DataFetcherExceptionHandlerParameters;)Lgraphql/execution/DataFetcherExceptionHandlerResult;
+}
+
+public final class com/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation {
+	public static final field BUGTRACK_EXCEPTIONS_CONTEXT_KEY Ljava/lang/String;
+	public static final field BUGTRACK_SCOPES_CONTEXT_KEY Ljava/lang/String;
+	public fun <init> (Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback;Lcom/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler;Lcom/ciplnew/bugtracking/graphql/ExceptionReporter;Ljava/util/List;Ljava/lang/String;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback;Lcom/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler;Lcom/ciplnew/bugtracking/graphql/ExceptionReporter;Ljava/util/List;ZLjava/lang/String;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback;Lcom/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler;ZLjava/util/List;Ljava/lang/String;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback;Lcom/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler;ZLjava/util/List;ZLjava/lang/String;)V
+	public fun beginExecuteOperation (Lgraphql/execution/instrumentation/parameters/InstrumentationExecuteOperationParameters;)V
+	public fun beginExecution (Lgraphql/execution/instrumentation/parameters/InstrumentationExecutionParameters;Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$TracingState;)V
+	public fun createState ()Lgraphql/execution/instrumentation/InstrumentationState;
+	public fun instrumentDataFetcher (Lgraphql/schema/DataFetcher;Lgraphql/execution/instrumentation/parameters/InstrumentationFieldFetchParameters;Lcom/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$TracingState;)Lgraphql/schema/DataFetcher;
+	public fun instrumentExecutionResultComplete (Lgraphql/execution/instrumentation/parameters/InstrumentationExecutionParameters;Lgraphql/ExecutionResult;Ljava/lang/Throwable;)V
+}
+
+public abstract interface class com/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$BeforeSpanCallback {
+	public abstract fun execute (Lcom/ciplnew/bugtracking/ISpan;Lgraphql/schema/DataFetchingEnvironment;Ljava/lang/Object;)Lcom/ciplnew/bugtracking/ISpan;
+}
+
+public final class com/ciplnew/bugtracking/graphql/BugTrackGraphqlInstrumentation$TracingState : graphql/execution/instrumentation/InstrumentationState {
+	public fun <init> ()V
+	public fun getTransaction ()Lcom/ciplnew/bugtracking/ISpan;
+	public fun setTransaction (Lcom/ciplnew/bugtracking/ISpan;)V
+}
+
+public abstract interface class com/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler {
+	public abstract fun onSubscriptionResult (Ljava/lang/Object;Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/graphql/ExceptionReporter;Lgraphql/execution/instrumentation/parameters/InstrumentationFieldFetchParameters;)Ljava/lang/Object;
+}
+

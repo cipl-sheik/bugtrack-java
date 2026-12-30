@@ -1,0 +1,10 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<SmellBaseline>
+  <ManuallySuppressedIssues/>
+  <CurrentIssues>
+    <ID>CyclomaticComplexMethod:BugTrackOkHttpInterceptor.kt$BugTrackOkHttpInterceptor$@Suppress("LongMethod") @Throws(IOException::class) override fun intercept(chain: Interceptor.Chain): Response</ID>
+    <ID>NestedBlockDepth:BugTrackOkHttpInterceptor.kt$BugTrackOkHttpInterceptor$@Suppress("LongMethod") @Throws(IOException::class) override fun intercept(chain: Interceptor.Chain): Response</ID>
+    <ID>ReturnCount:BugTrackOkHttpInterceptor.kt$BugTrackOkHttpInterceptor$private fun shouldCaptureClientError(request: Request, response: Response): Boolean</ID>
+    <ID>TooGenericExceptionCaught:BugTrackOkHttpInterceptor.kt$BugTrackOkHttpInterceptor$e: Exception</ID>
+  </CurrentIssues>
+</SmellBaseline>

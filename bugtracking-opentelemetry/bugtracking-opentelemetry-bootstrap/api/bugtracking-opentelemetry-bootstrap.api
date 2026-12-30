@@ -1,0 +1,15 @@
+public abstract interface class com/ciplnew/bugtracking/opentelemetry/IOtelSpanWrapper : com/ciplnew/bugtracking/ISpan {
+	public abstract fun getData ()Ljava/util/Map;
+	public abstract fun getMeasurements ()Ljava/util/Map;
+	public abstract fun getTraceId ()Lcom/ciplnew/bugtracking/protocol/BugTrackId;
+	public abstract fun isProfileSampled ()Ljava/lang/Boolean;
+	public abstract fun setTransactionName (Ljava/lang/String;)V
+	public abstract fun setTransactionName (Ljava/lang/String;Lcom/ciplnew/bugtracking/protocol/TransactionNameSource;)V
+	public abstract fun storeInContext (Lio/opentelemetry/context/Context;)Lio/opentelemetry/context/Context;
+}
+
+public final class com/ciplnew/bugtracking/opentelemetry/BugTrackContextStorageProvider : io/opentelemetry/context/ContextStorageProvider {
+	public fun <init> ()V
+	public fun get ()Lio/opentelemetry/context/ContextStorage;
+}
+

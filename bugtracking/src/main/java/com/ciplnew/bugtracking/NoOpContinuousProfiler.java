@@ -1,0 +1,55 @@
+package com.ciplnew.bugtracking;
+
+import com.ciplnew.bugtracking.profiling.ProfileRecordingState;
+import com.ciplnew.bugtracking.protocol.BugTrackId;
+import org.jetbrains.annotations.ApiStatus;
+import org.jetbrains.annotations.NotNull;
+
+@ApiStatus.Internal
+public final class NoOpContinuousProfiler implements IContinuousProfiler {
+
+  private static final NoOpContinuousProfiler instance = new NoOpContinuousProfiler();
+
+  private NoOpContinuousProfiler() {}
+
+  public static NoOpContinuousProfiler getInstance() {
+    return instance;
+  }
+
+  @Override
+  public void stopProfiler(final @NotNull ProfileLifecycle profileLifecycle) {}
+
+  @Override
+  public boolean isRunning() {
+    return false;
+  }
+
+  @Override
+  public void startProfiler(
+      final @NotNull ProfileLifecycle profileLifecycle,
+      final @NotNull TracesSampler tracesSampler) {}
+
+  @Override
+  public void close(final boolean isTerminating) {}
+
+  @Override
+  public void reevaluateSampling() {}
+
+  @Override
+  public @NotNull BugTrackId getProfilerId() {
+    return BugTrackId.EMPTY_ID;
+  }
+
+  @Override
+  public @NotNull BugTrackId getChunkId() {
+    return BugTrackId.EMPTY_ID;
+  }
+
+  @Override
+  public @NotNull ProfileRecordingState getProfileRecordingState(
+      final @NotNull BugTrackId profilerId,
+      final @NotNull BugTrackDate startTime,
+      final @NotNull BugTrackDate endTime) {
+    return ProfileRecordingState.UNKNOWN;
+  }
+}

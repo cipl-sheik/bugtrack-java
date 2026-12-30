@@ -1,0 +1,16 @@
+public final class com/ciplnew/bugtracking/openfeign/BugTrackCapability : feign/Capability {
+	public fun <init> ()V
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/openfeign/BugTrackFeignClient$BeforeSpanCallback;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/openfeign/BugTrackFeignClient$BeforeSpanCallback;)V
+	public fun enrich (Lfeign/Client;)Lfeign/Client;
+}
+
+public final class com/ciplnew/bugtracking/openfeign/BugTrackFeignClient : feign/Client {
+	public fun <init> (Lfeign/Client;Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/openfeign/BugTrackFeignClient$BeforeSpanCallback;)V
+	public fun execute (Lfeign/Request;Lfeign/Request$Options;)Lfeign/Response;
+}
+
+public abstract interface class com/ciplnew/bugtracking/openfeign/BugTrackFeignClient$BeforeSpanCallback {
+	public abstract fun execute (Lcom/ciplnew/bugtracking/ISpan;Lfeign/Request;Lfeign/Response;)Lcom/ciplnew/bugtracking/ISpan;
+}
+

@@ -1,0 +1,12 @@
+# This is used by the action https://github.com/dorny/paths-filter
+
+high_risk_code: &high_risk_code
+  # Transport classes
+  - "bugtracking/src/main/java/com/ciplnew/bugtracking/transport/AsyncHttpTransport.java"
+  - "bugtracking/src/main/java/com/ciplnew/bugtracking/transport/HttpConnection.java"
+  - "bugtracking/src/main/java/com/ciplnew/bugtracking/transport/QueuedThreadPoolExecutor.java"
+  - "bugtracking/src/main/java/com/ciplnew/bugtracking/transport/RateLimiter.java"
+  - "bugtracking-apache-http-client-5/src/main/java/com/ciplnew/bugtracking/transport/apache/ApacheHttpClientTransport.java"
+
+  # Class used by hybrid SDKs
+  - "bugtracking-android-core/src/main/java/com/ciplnew/bugtracking/android/core/InternalBugTrackSdk.java"

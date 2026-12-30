@@ -1,0 +1,9 @@
+public final class com/ciplnew/bugtracking/android/distribution/DistributionIntegration : com/ciplnew/bugtracking/IDistributionApi, com/ciplnew/bugtracking/Integration {
+	public fun <init> (Landroid/content/Context;)V
+	public fun checkForUpdate ()Ljava/util/concurrent/Future;
+	public fun checkForUpdateBlocking ()Lcom/ciplnew/bugtracking/UpdateStatus;
+	public fun downloadUpdate (Lcom/ciplnew/bugtracking/UpdateInfo;)V
+	public fun isEnabled ()Z
+	public fun register (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+}
+

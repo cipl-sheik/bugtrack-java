@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+  <Appenders>
+    <BugTrack name="BugTrack"
+            dsn="${sys:integrationTestDsn}"
+            minimumBreadcrumbLevel="DEBUG"
+            minimumEventLevel="WARN"
+            minimumLevel="DEBUG"
+            contextTags="userId"
+    />
+  </Appenders>
+  <Loggers>
+    <Root level="debug">
+      <AppenderRef ref="BugTrack"/>
+    </Root>
+  </Loggers>
+</Configuration>

@@ -1,0 +1,7 @@
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+com.ciplnew.bugtracking.spring.boot.BugTrackAutoConfiguration,\
+com.ciplnew.bugtracking.spring.boot.BugTrackProfilerAutoConfiguration,\
+com.ciplnew.bugtracking.spring.boot.BugTrackLogbackAppenderAutoConfiguration,\
+com.ciplnew.bugtracking.spring.boot.BugTrackWebfluxAutoConfiguration
+
+org.springframework.context.ApplicationListener=com.ciplnew.bugtracking.spring.boot.BugTrackSpringVersionChecker

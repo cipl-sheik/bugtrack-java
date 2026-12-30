@@ -1,0 +1,4 @@
+public final class com/ciplnew/bugtracking/spotlight/BuildConfig {
+	public static final field VERSION_NAME Ljava/lang/String;
+}
+

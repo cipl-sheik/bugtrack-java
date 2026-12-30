@@ -1,0 +1,278 @@
+public final class com/ciplnew/bugtracking/spring/BuildConfig {
+	public static final field BUGTRACK_SPRING_SDK_NAME Ljava/lang/String;
+	public static final field VERSION_NAME Ljava/lang/String;
+}
+
+public final class com/ciplnew/bugtracking/spring/ContextTagsEventProcessor : com/ciplnew/bugtracking/internal/eventprocessor/BugTrackEventProcessor {
+	public fun <init> (Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun getOrder ()Ljava/lang/Long;
+	public fun process (Lcom/ciplnew/bugtracking/BugTrackEvent;Lcom/ciplnew/bugtracking/Hint;)Lcom/ciplnew/bugtracking/BugTrackEvent;
+}
+
+public abstract interface annotation class com/ciplnew/bugtracking/spring/EnableBugTrack : java/lang/annotation/Annotation {
+	public abstract fun dsn ()Ljava/lang/String;
+	public abstract fun exceptionResolverOrder ()I
+	public abstract fun maxRequestBodySize ()Lcom/ciplnew/bugtracking/BugTrackOptions$RequestSize;
+	public abstract fun sendDefaultPii ()Z
+}
+
+public final class com/ciplnew/bugtracking/spring/HttpServletRequestBugTrackUserProvider : com/ciplnew/bugtracking/spring/BugTrackUserProvider {
+	public fun <init> (Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun provideUser ()Lcom/ciplnew/bugtracking/protocol/User;
+}
+
+public class com/ciplnew/bugtracking/spring/BugTrackExceptionResolver : org/springframework/core/Ordered, org/springframework/web/servlet/HandlerExceptionResolver {
+	public static final field MECHANISM_TYPE Ljava/lang/String;
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/spring/tracing/TransactionNameProvider;I)V
+	protected fun createEvent (Ljavax/servlet/http/HttpServletRequest;Ljava/lang/Exception;)Lcom/ciplnew/bugtracking/BugTrackEvent;
+	protected fun createHint (Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;)Lcom/ciplnew/bugtracking/Hint;
+	public fun getOrder ()I
+	public fun resolveException (Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;Ljava/lang/Object;Ljava/lang/Exception;)Lorg/springframework/web/servlet/ModelAndView;
+}
+
+public class com/ciplnew/bugtracking/spring/BugTrackHubRegistrar : org/springframework/context/annotation/ImportBeanDefinitionRegistrar {
+	public fun <init> ()V
+	public fun registerBeanDefinitions (Lorg/springframework/core/type/AnnotationMetadata;Lorg/springframework/beans/factory/support/BeanDefinitionRegistry;)V
+}
+
+public class com/ciplnew/bugtracking/spring/BugTrackInitBeanPostProcessor : org/springframework/beans/factory/DisposableBean, org/springframework/beans/factory/config/BeanPostProcessor, org/springframework/context/ApplicationContextAware {
+	public fun <init> ()V
+	public fun destroy ()V
+	public fun postProcessAfterInitialization (Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;
+	public fun setApplicationContext (Lorg/springframework/context/ApplicationContext;)V
+}
+
+public class com/ciplnew/bugtracking/spring/BugTrackProfilerConfiguration {
+	public fun <init> ()V
+	public fun bugtrackingOpenTelemetryProfilerConfiguration ()Lcom/ciplnew/bugtracking/IContinuousProfiler;
+	public fun bugtrackingOpenTelemetryProfilerConverterConfiguration ()Lcom/ciplnew/bugtracking/IProfileConverter;
+}
+
+public class com/ciplnew/bugtracking/spring/BugTrackRequestHttpServletRequestProcessor : com/ciplnew/bugtracking/internal/eventprocessor/BugTrackEventProcessor {
+	public fun <init> (Lcom/ciplnew/bugtracking/spring/tracing/TransactionNameProvider;Ljavax/servlet/http/HttpServletRequest;)V
+	public fun getOrder ()Ljava/lang/Long;
+	public fun process (Lcom/ciplnew/bugtracking/BugTrackEvent;Lcom/ciplnew/bugtracking/Hint;)Lcom/ciplnew/bugtracking/BugTrackEvent;
+}
+
+public class com/ciplnew/bugtracking/spring/BugTrackRequestResolver {
+	protected static final field staticLock Lcom/ciplnew/bugtracking/util/AutoClosableReentrantLock;
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;)V
+	public fun resolveBugTrackRequest (Ljavax/servlet/http/HttpServletRequest;)Lcom/ciplnew/bugtracking/protocol/Request;
+}
+
+public class com/ciplnew/bugtracking/spring/BugTrackSpringFilter : org/springframework/web/filter/OncePerRequestFilter {
+	public fun <init> ()V
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/spring/BugTrackRequestResolver;Lcom/ciplnew/bugtracking/spring/tracing/TransactionNameProvider;)V
+	protected fun doFilterInternal (Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;Ljavax/servlet/FilterChain;)V
+}
+
+public class com/ciplnew/bugtracking/spring/BugTrackSpringServletContainerInitializer : javax/servlet/ServletContainerInitializer {
+	public fun <init> ()V
+	public fun onStartup (Ljava/util/Set;Ljavax/servlet/ServletContext;)V
+}
+
+public final class com/ciplnew/bugtracking/spring/BugTrackTaskDecorator : org/springframework/core/task/TaskDecorator {
+	public fun <init> ()V
+	public fun decorate (Ljava/lang/Runnable;)Ljava/lang/Runnable;
+}
+
+public class com/ciplnew/bugtracking/spring/BugTrackUserFilter : org/springframework/web/filter/OncePerRequestFilter {
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;Ljava/util/List;)V
+	protected fun doFilterInternal (Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;Ljavax/servlet/FilterChain;)V
+	public fun getBugTrackUserProviders ()Ljava/util/List;
+}
+
+public abstract interface class com/ciplnew/bugtracking/spring/BugTrackUserProvider {
+	public abstract fun provideUser ()Lcom/ciplnew/bugtracking/protocol/User;
+}
+
+public class com/ciplnew/bugtracking/spring/BugTrackWebConfiguration {
+	public fun <init> ()V
+	public fun httpServletRequestBugTrackUserProvider (Lcom/ciplnew/bugtracking/BugTrackOptions;)Lcom/ciplnew/bugtracking/spring/HttpServletRequestBugTrackUserProvider;
+}
+
+public final class com/ciplnew/bugtracking/spring/SpringProfilesEventProcessor : com/ciplnew/bugtracking/internal/eventprocessor/BugTrackEventProcessor {
+	public fun <init> (Lorg/springframework/core/env/Environment;)V
+	public fun process (Lcom/ciplnew/bugtracking/BugTrackEvent;Lcom/ciplnew/bugtracking/Hint;)Lcom/ciplnew/bugtracking/BugTrackEvent;
+	public fun process (Lcom/ciplnew/bugtracking/BugTrackReplayEvent;Lcom/ciplnew/bugtracking/Hint;)Lcom/ciplnew/bugtracking/BugTrackReplayEvent;
+	public fun process (Lcom/ciplnew/bugtracking/protocol/BugTrackTransaction;Lcom/ciplnew/bugtracking/Hint;)Lcom/ciplnew/bugtracking/protocol/BugTrackTransaction;
+}
+
+public final class com/ciplnew/bugtracking/spring/SpringSecurityBugTrackUserProvider : com/ciplnew/bugtracking/spring/BugTrackUserProvider {
+	public fun <init> (Lcom/ciplnew/bugtracking/BugTrackOptions;)V
+	public fun provideUser ()Lcom/ciplnew/bugtracking/protocol/User;
+}
+
+public abstract interface annotation class com/ciplnew/bugtracking/spring/checkin/BugTrackCheckIn : java/lang/annotation/Annotation {
+	public abstract fun heartbeat ()Z
+	public abstract fun monitorSlug ()Ljava/lang/String;
+	public abstract fun upsertMonitorConfig ()Z
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public class com/ciplnew/bugtracking/spring/checkin/BugTrackCheckInAdviceConfiguration {
+	public fun <init> ()V
+	public fun bugtrackingCheckInAdvice ()Lorg/aopalliance/aop/Advice;
+	public fun bugtrackingCheckInAdvisor (Lorg/springframework/aop/Pointcut;Lorg/aopalliance/aop/Advice;)Lorg/springframework/aop/Advisor;
+}
+
+public class com/ciplnew/bugtracking/spring/checkin/BugTrackCheckInPointcutConfiguration {
+	public fun <init> ()V
+	public fun bugtrackingCheckInPointcut ()Lorg/springframework/aop/Pointcut;
+}
+
+public class com/ciplnew/bugtracking/spring/checkin/BugTrackQuartzConfiguration {
+	public fun <init> ()V
+	public fun schedulerFactoryBeanCustomizer ()Lorg/springframework/boot/autoconfigure/quartz/SchedulerFactoryBeanCustomizer;
+}
+
+public final class com/ciplnew/bugtracking/spring/checkin/BugTrackSchedulerFactoryBeanCustomizer : org/springframework/boot/autoconfigure/quartz/SchedulerFactoryBeanCustomizer {
+	public fun <init> ()V
+	public fun customize (Lorg/springframework/scheduling/quartz/SchedulerFactoryBean;)V
+}
+
+public abstract interface annotation class com/ciplnew/bugtracking/spring/exception/BugTrackCaptureExceptionParameter : java/lang/annotation/Annotation {
+}
+
+public class com/ciplnew/bugtracking/spring/exception/BugTrackCaptureExceptionParameterConfiguration {
+	public fun <init> ()V
+}
+
+public class com/ciplnew/bugtracking/spring/exception/BugTrackCaptureExceptionParameterPointcutConfiguration {
+	public fun <init> ()V
+	public fun bugtrackingCaptureExceptionParameterPointcut ()Lorg/springframework/aop/Pointcut;
+}
+
+public class com/ciplnew/bugtracking/spring/exception/BugTrackExceptionParameterAdviceConfiguration {
+	public fun <init> ()V
+	public fun bugtrackingCaptureExceptionParameterAdvice ()Lorg/aopalliance/aop/Advice;
+	public fun bugtrackingCaptureExceptionParameterAdvisor (Lorg/springframework/aop/Pointcut;Lorg/aopalliance/aop/Advice;)Lorg/springframework/aop/Advisor;
+}
+
+public final class com/ciplnew/bugtracking/spring/graphql/BugTrackBatchLoaderRegistry$BugTrackRegistrationSpec : org/springframework/graphql/execution/BatchLoaderRegistry$RegistrationSpec {
+	public fun <init> (Lorg/springframework/graphql/execution/BatchLoaderRegistry$RegistrationSpec;Ljava/lang/Class;Ljava/lang/Class;)V
+	public fun <init> (Lorg/springframework/graphql/execution/BatchLoaderRegistry$RegistrationSpec;Ljava/lang/String;)V
+	public fun registerBatchLoader (Ljava/util/function/BiFunction;)V
+	public fun registerMappedBatchLoader (Ljava/util/function/BiFunction;)V
+	public fun withName (Ljava/lang/String;)Lorg/springframework/graphql/execution/BatchLoaderRegistry$RegistrationSpec;
+	public fun withOptions (Ljava/util/function/Consumer;)Lorg/springframework/graphql/execution/BatchLoaderRegistry$RegistrationSpec;
+	public fun withOptions (Lorg/dataloader/DataLoaderOptions;)Lorg/springframework/graphql/execution/BatchLoaderRegistry$RegistrationSpec;
+}
+
+public final class com/ciplnew/bugtracking/spring/graphql/BugTrackDgsSubscriptionHandler : com/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler {
+	public fun <init> ()V
+	public fun onSubscriptionResult (Ljava/lang/Object;Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/graphql/ExceptionReporter;Lgraphql/execution/instrumentation/parameters/InstrumentationFieldFetchParameters;)Ljava/lang/Object;
+}
+
+public class com/ciplnew/bugtracking/spring/graphql/BugTrackGraphqlConfiguration {
+	public fun <init> ()V
+	public fun exceptionResolverAdapter ()Lcom/ciplnew/bugtracking/spring/graphql/BugTrackDataFetcherExceptionResolverAdapter;
+	public fun graphqlBeanPostProcessor ()Lcom/ciplnew/bugtracking/spring/graphql/BugTrackGraphqlBeanPostProcessor;
+	public fun bugtrackingInstrumentationWebMvc (Lorg/springframework/beans/factory/ObjectProvider;)Lcom/ciplnew/bugtracking/graphql/BugTrackInstrumentation;
+	public fun bugtrackingInstrumentationWebflux (Lorg/springframework/beans/factory/ObjectProvider;)Lcom/ciplnew/bugtracking/graphql/BugTrackInstrumentation;
+}
+
+public final class com/ciplnew/bugtracking/spring/graphql/BugTrackSpringSubscriptionHandler : com/ciplnew/bugtracking/graphql/BugTrackSubscriptionHandler {
+	public fun <init> ()V
+	public fun onSubscriptionResult (Ljava/lang/Object;Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/graphql/ExceptionReporter;Lgraphql/execution/instrumentation/parameters/InstrumentationFieldFetchParameters;)Ljava/lang/Object;
+}
+
+public class com/ciplnew/bugtracking/spring/opentelemetry/BugTrackOpenTelemetryAgentWithoutAutoInitConfiguration {
+	public fun <init> ()V
+	public fun bugtrackingOpenTelemetryOptionsConfiguration ()Lcom/ciplnew/bugtracking/BugTrack$OptionsConfiguration;
+}
+
+public class com/ciplnew/bugtracking/spring/opentelemetry/BugTrackOpenTelemetryNoAgentConfiguration {
+	public fun <init> ()V
+	public static fun openTelemetrySpanFactory (Lio/opentelemetry/api/OpenTelemetry;)Lcom/ciplnew/bugtracking/ISpanFactory;
+	public fun bugtrackingOpenTelemetryOptionsConfiguration ()Lcom/ciplnew/bugtracking/BugTrack$OptionsConfiguration;
+}
+
+public class com/ciplnew/bugtracking/spring/tracing/BugTrackAdviceConfiguration {
+	public fun <init> ()V
+	public fun bugtrackingSpanAdvice ()Lorg/aopalliance/aop/Advice;
+	public fun bugtrackingSpanAdvisor (Lorg/springframework/aop/Pointcut;Lorg/aopalliance/aop/Advice;)Lorg/springframework/aop/Advisor;
+	public fun bugtrackingTransactionAdvice ()Lorg/aopalliance/aop/Advice;
+	public fun bugtrackingTransactionAdvisor (Lorg/springframework/aop/Pointcut;Lorg/aopalliance/aop/Advice;)Lorg/springframework/aop/Advisor;
+}
+
+public abstract interface annotation class com/ciplnew/bugtracking/spring/tracing/BugTrackSpan : java/lang/annotation/Annotation {
+	public abstract fun description ()Ljava/lang/String;
+	public abstract fun operation ()Ljava/lang/String;
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public class com/ciplnew/bugtracking/spring/tracing/BugTrackSpanAdvice : org/aopalliance/intercept/MethodInterceptor {
+	public fun <init> ()V
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;)V
+	public fun invoke (Lorg/aopalliance/intercept/MethodInvocation;)Ljava/lang/Object;
+}
+
+public class com/ciplnew/bugtracking/spring/tracing/BugTrackSpanClientHttpRequestInterceptor : org/springframework/http/client/ClientHttpRequestInterceptor {
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;)V
+	public fun intercept (Lorg/springframework/http/HttpRequest;[BLorg/springframework/http/client/ClientHttpRequestExecution;)Lorg/springframework/http/client/ClientHttpResponse;
+}
+
+public class com/ciplnew/bugtracking/spring/tracing/BugTrackSpanClientWebRequestFilter : org/springframework/web/reactive/function/client/ExchangeFilterFunction {
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;)V
+	public fun filter (Lorg/springframework/web/reactive/function/client/ClientRequest;Lorg/springframework/web/reactive/function/client/ExchangeFunction;)Lreactor/core/publisher/Mono;
+}
+
+public class com/ciplnew/bugtracking/spring/tracing/BugTrackSpanPointcutConfiguration {
+	public fun <init> ()V
+	public fun bugtrackingSpanPointcut ()Lorg/springframework/aop/Pointcut;
+}
+
+public class com/ciplnew/bugtracking/spring/tracing/BugTrackTracingConfiguration {
+	public fun <init> ()V
+}
+
+public class com/ciplnew/bugtracking/spring/tracing/BugTrackTracingFilter : org/springframework/web/filter/OncePerRequestFilter {
+	public fun <init> ()V
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/spring/tracing/TransactionNameProvider;)V
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;Lcom/ciplnew/bugtracking/spring/tracing/TransactionNameProvider;Z)V
+	protected fun doFilterInternal (Ljavax/servlet/http/HttpServletRequest;Ljavax/servlet/http/HttpServletResponse;Ljavax/servlet/FilterChain;)V
+	protected fun shouldNotFilterAsyncDispatch ()Z
+}
+
+public abstract interface annotation class com/ciplnew/bugtracking/spring/tracing/BugTrackTransaction : java/lang/annotation/Annotation {
+	public abstract fun name ()Ljava/lang/String;
+	public abstract fun operation ()Ljava/lang/String;
+	public abstract fun value ()Ljava/lang/String;
+}
+
+public class com/ciplnew/bugtracking/spring/tracing/BugTrackTransactionPointcutConfiguration {
+	public fun <init> ()V
+	public fun bugtrackingTransactionPointcut ()Lorg/springframework/aop/Pointcut;
+}
+
+public abstract interface class com/ciplnew/bugtracking/spring/tracing/TransactionNameProvider {
+	public abstract fun provideTransactionName (Ljavax/servlet/http/HttpServletRequest;)Ljava/lang/String;
+}
+
+public class com/ciplnew/bugtracking/spring/webflux/BugTrackRequestResolver {
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;)V
+	public fun resolveBugTrackRequest (Lorg/springframework/http/server/reactive/ServerHttpRequest;)Lcom/ciplnew/bugtracking/protocol/Request;
+}
+
+public final class com/ciplnew/bugtracking/spring/webflux/BugTrackScheduleHook : java/util/function/Function {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)Ljava/lang/Object;
+	public fun apply (Ljava/lang/Runnable;)Ljava/lang/Runnable;
+}
+
+public final class com/ciplnew/bugtracking/spring/webflux/BugTrackWebExceptionHandler : org/springframework/web/server/WebExceptionHandler {
+	public static final field MECHANISM_TYPE Ljava/lang/String;
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;)V
+	public fun handle (Lorg/springframework/web/server/ServerWebExchange;Ljava/lang/Throwable;)Lreactor/core/publisher/Mono;
+}
+
+public final class com/ciplnew/bugtracking/spring/webflux/BugTrackWebFilter : org/springframework/web/server/WebFilter {
+	public static final field BUGTRACK_HUB_KEY Ljava/lang/String;
+	public static final field BUGTRACK_SCOPES_KEY Ljava/lang/String;
+	public fun <init> (Lcom/ciplnew/bugtracking/IScopes;)V
+	public fun filter (Lorg/springframework/web/server/ServerWebExchange;Lorg/springframework/web/server/WebFilterChain;)Lreactor/core/publisher/Mono;
+}
+
