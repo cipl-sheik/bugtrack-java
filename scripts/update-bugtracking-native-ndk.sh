@@ -6,17 +6,17 @@ GRADLE_NDK_FILEPATH=gradle/libs.versions.toml
 
 case $1 in
 get-version)
-    perl -ne 'print "$1\n" if ( m/module = "io\.bugtracking:bugtracking-native-ndk", version = "([0-9.]+)"/ )' "$GRADLE_NDK_FILEPATH"
+    perl -ne 'print "$1\n" if ( m/module = "io\.sentry:sentry-native-ndk", version = "([0-9.]+)"/ )' "$GRADLE_NDK_FILEPATH"
     ;;
 get-repo)
-    echo "https://github.com/getbugtracking/bugtracking-native.git"
+    echo "https://github.com/getsentry/sentry-native.git"
     ;;
 set-version)
     version=$2
 
-    echo "Setting bugtracking-native-ndk version to '$version'"
+    echo "Setting sentry-native-ndk version to '$version'"
 
-    PATTERN='(module = "io\.bugtracking:bugtracking-native-ndk(?:-outproc)?", version = ")[0-9.]+(")'
+    PATTERN='(module = "io\.sentry:sentry-native-ndk(?:-outproc)?", version = ")[0-9.]+(")'
     perl -pi -e "s/$PATTERN/\${1}$version\${2}/" "$GRADLE_NDK_FILEPATH"
     ;;
 *)

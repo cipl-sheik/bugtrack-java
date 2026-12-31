@@ -3,7 +3,7 @@ package com.ciplnew.bugtracking.android.ndk.outproc
 import android.content.Context
 import com.google.common.truth.Truth.assertThat
 import com.ciplnew.bugtracking.android.core.BugTrackAndroidOptions
-import com.ciplnew.bugtracking.ndk.NdkOptions
+import io.sentry.ndk.NdkOptions
 import kotlin.test.assertFailsWith
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -65,11 +65,11 @@ class NativeBackendTest {
   ) {
     val context = mock<Context>()
     val options = options().apply(configure)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
       Mockito.mockStatic(BugTrackNdkCrashService::class.java).use { service ->
         var captured: NdkOptions? = null
         native
-          .`when`<Any> { com.ciplnew.bugtracking.ndk.BugTrackNdk.init(any<NdkOptions>()) }
+          .`when`<Any> { io.sentry.ndk.SentryNdk.init(any<NdkOptions>()) }
           .doAnswer { captured = it.arguments[0] as NdkOptions }
         service
           .`when`<BugTrackNdkCrashService.Connection> {

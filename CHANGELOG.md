@@ -204,7 +204,7 @@
 - Send a monitor config derived from Spring `@Scheduled` with `@BugTrackCheckIn` check-ins, so BugTrack creates or updates the monitor from code. Set `@BugTrackCheckIn(upsertMonitorConfig = true)` to send the schedule ([#6215](https://github.com/getbugtracking/bugtracking-java/pull/6215))
 - BugTrack OpenTelemetry integrations now honor `OTEL_BSP_SCHEDULE_DELAY` (`otel.bsp.schedule.delay`) for how often spans are sent to BugTrack, instead of always waiting 5 seconds ([#6388](https://github.com/getbugtracking/bugtracking-java/pull/6388))
 - Add experimental, opt-in out-of-process crash reporting on Android ([#6347](https://github.com/getbugtracking/bugtracking-java/pull/6347))
-  - To enable it, add the `bugtracking-android-ndk-outproc` dependency and exclude `bugtracking-native-ndk`. Requires Android 11 (API level 30) or later.
+  - To enable it, add the `bugtracking-android-ndk-outproc` dependency and exclude `io.sentry:sentry-native-ndk`. Requires Android 11 (API level 30) or later.
   - See the [NDK docs](https://docs.bugtracking.io/platforms/android/configuration/using-ndk/#out-of-process-crash-handling) for details.
 
 ### Behavioral Changes

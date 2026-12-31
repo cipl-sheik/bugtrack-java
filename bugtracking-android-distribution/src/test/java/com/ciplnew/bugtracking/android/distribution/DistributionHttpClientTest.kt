@@ -23,7 +23,7 @@ class DistributionHttpClientTest {
       orgSlug = "bugtracking"
       projectSlug = "launchpad-test"
       orgAuthToken = "DONT_CHECK_THIS_IN"
-      bugtrackingBaseUrl = "https://bugtracking.io"
+      bugtrackBaseUrl = "https://bugtracking.io"
     }
 
     httpClient = DistributionHttpClient(options)

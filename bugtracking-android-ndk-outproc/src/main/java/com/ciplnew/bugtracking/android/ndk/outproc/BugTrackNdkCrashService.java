@@ -28,7 +28,7 @@ import com.ciplnew.bugtracking.android.core.BugTrackAndroidOptions;
 import com.ciplnew.bugtracking.android.core.TombstoneIntegration;
 import com.ciplnew.bugtracking.android.core.cache.AndroidEnvelopeCache;
 import com.ciplnew.bugtracking.android.core.internal.tombstone.TombstoneParser;
-import com.ciplnew.bugtracking.ndk.BugTrackNdk.CrashDaemon;
+import io.sentry.ndk.SentryNdk.CrashDaemon;
 import com.ciplnew.bugtracking.time.Deadline;
 import com.ciplnew.bugtracking.util.ExceptionUtils;
 import com.ciplnew.bugtracking.util.FileUtils;
@@ -116,7 +116,7 @@ public final class BugTrackNdkCrashService extends Service {
   static @Nullable Connection start(
       final @NotNull Context context, final @NotNull BugTrackAndroidOptions options) {
     // fail before binding, the crash daemon can't attach without the native libraries
-    com.ciplnew.bugtracking.ndk.BugTrackNdk.loadNativeLibraries();
+    io.sentry.ndk.SentryNdk.loadNativeLibraries();
 
     final @Nullable String outboxPath = options.getOutboxPath();
     if (outboxPath == null) {
@@ -140,7 +140,7 @@ public final class BugTrackNdkCrashService extends Service {
       return null;
     }
 
-    final int shmFd = com.ciplnew.bugtracking.ndk.BugTrackNdk.createCrashShm(nativeDatabaseDir.getPath());
+    final int shmFd = io.sentry.ndk.SentryNdk.createCrashShm(nativeDatabaseDir.getPath());
     if (shmFd < 0) {
       options.getLogger().log(BugTrackLevel.DEBUG, "Failed to create NDK crash shared memory.");
       return null;
@@ -193,7 +193,7 @@ public final class BugTrackNdkCrashService extends Service {
       }
 
       // the daemon attaches once the service connects
-      com.ciplnew.bugtracking.ndk.BugTrackNdk.initCrashDaemon(
+      io.sentry.ndk.SentryNdk.initCrashDaemon(
           shm.detachFd(), notifyWrite.detachFd(), readyRead.detachFd(), messageWrite.detachFd());
       return connection;
     } catch (IOException | SecurityException e) {
@@ -368,7 +368,7 @@ public final class BugTrackNdkCrashService extends Service {
       final long shutdownTimeoutMillis,
       final @NotNull ArrayList<String> includes,
       final @NotNull ArrayList<String> excludes) {
-    final int shmFd = com.ciplnew.bugtracking.ndk.BugTrackNdk.dupCrashShmFd();
+    final int shmFd = io.sentry.ndk.SentryNdk.dupCrashShmFd();
     if (shmFd < 0) {
       logger.log(BugTrackLevel.ERROR, "NDK crash service restarted, but the app can't reattach.");
       return false;
@@ -408,7 +408,7 @@ public final class BugTrackNdkCrashService extends Service {
                   notifyRead,
                   readyWrite,
                   messageRead)
-              && com.ciplnew.bugtracking.ndk.BugTrackNdk.reattachCrashDaemon(
+              && io.sentry.ndk.SentryNdk.reattachCrashDaemon(
                   notifyWrite.detachFd(), readyRead.detachFd(), messageWrite.detachFd());
       if (reattached) {
         logger.log(BugTrackLevel.WARNING, "NDK crash service restarted, reattached the app.");
@@ -536,7 +536,7 @@ public final class BugTrackNdkCrashService extends Service {
 
       // keeps going after onDestroy, a crashed app's binding goes away mid-crash
       try (final @Nullable CrashDaemon daemon =
-              com.ciplnew.bugtracking.ndk.BugTrackNdk.runCrashDaemon(
+              io.sentry.ndk.SentryNdk.runCrashDaemon(
                   config.appPid,
                   config.appTid,
                   config.notifyReadFd,

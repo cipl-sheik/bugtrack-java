@@ -16,8 +16,8 @@ import com.ciplnew.bugtracking.BugTrackEnvelope
 import com.ciplnew.bugtracking.BugTrackEvent
 import com.ciplnew.bugtracking.android.core.BugTrackAndroidOptions
 import com.ciplnew.bugtracking.android.core.cache.AndroidEnvelopeCache
-import com.ciplnew.bugtracking.ndk.NdkOptions
-import com.ciplnew.bugtracking.ndk.BugTrackNdk.CrashDaemon
+import io.sentry.ndk.NdkOptions
+import io.sentry.ndk.SentryNdk.CrashDaemon
 import com.ciplnew.bugtracking.test.DeferredExecutorService
 import java.io.File
 import java.io.InputStream
@@ -59,7 +59,7 @@ class BugTrackNdkCrashServiceTest {
   @Test
   fun `binds without starting the service`() {
     configure(true)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use {
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use {
       val connection = BugTrackNdkCrashService.start(app, options)
 
       assertThat(connection).isNotNull()
@@ -73,7 +73,7 @@ class BugTrackNdkCrashServiceTest {
   @Test
   fun `stays bound when the service does not configure`() {
     configure(false)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use {
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use {
       val connection = BugTrackNdkCrashService.start(app, options)
 
       assertThat(connection).isNotNull()
@@ -86,12 +86,12 @@ class BugTrackNdkCrashServiceTest {
   fun `starts before the service connects`() {
     val context = UnconnectedContext()
     options.timerExecutorService = DeferredExecutorService()
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
       val connection = BugTrackNdkCrashService.start(context, options)
 
       assertThat(connection).isNotNull()
       assertThat(context.connections).containsExactly(connection)
-      native.verify { com.ciplnew.bugtracking.ndk.BugTrackNdk.initCrashDaemon(any(), any(), any(), any()) }
+      native.verify { io.sentry.ndk.SentryNdk.initCrashDaemon(any(), any(), any(), any()) }
     }
   }
 
@@ -101,10 +101,10 @@ class BugTrackNdkCrashServiceTest {
     val context = UnconnectedContext()
     val executor = DeferredExecutorService()
     options.timerExecutorService = executor
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
-      native.`when`<Int> { com.ciplnew.bugtracking.ndk.BugTrackNdk.dupCrashShmFd() }.thenReturn(42)
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
+      native.`when`<Int> { io.sentry.ndk.SentryNdk.dupCrashShmFd() }.thenReturn(42)
       native
-        .`when`<Boolean> { com.ciplnew.bugtracking.ndk.BugTrackNdk.reattachCrashDaemon(any(), any(), any()) }
+        .`when`<Boolean> { io.sentry.ndk.SentryNdk.reattachCrashDaemon(any(), any(), any()) }
         .thenReturn(true)
       val connection = BugTrackNdkCrashService.start(context, options)!!
 
@@ -112,16 +112,16 @@ class BugTrackNdkCrashServiceTest {
       connection.onServiceConnected(component, binder)
 
       assertThat(binder.transactions).isEqualTo(1)
-      native.verify { com.ciplnew.bugtracking.ndk.BugTrackNdk.reattachCrashDaemon(any(), any(), any()) }
+      native.verify { io.sentry.ndk.SentryNdk.reattachCrashDaemon(any(), any(), any()) }
     }
   }
 
   @Test
   fun `does not bind without the native libraries`() {
     configure(true)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
       native
-        .`when`<Any> { com.ciplnew.bugtracking.ndk.BugTrackNdk.loadNativeLibraries() }
+        .`when`<Any> { io.sentry.ndk.SentryNdk.loadNativeLibraries() }
         .thenThrow(UnsatisfiedLinkError())
 
       assertFailsWith<UnsatisfiedLinkError> { BugTrackNdkCrashService.start(app, options) }
@@ -134,7 +134,7 @@ class BugTrackNdkCrashServiceTest {
   @Test
   fun `close unbinds the service`() {
     configure(true)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use {
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use {
       BugTrackNdkOutproc.init(app, options)
       val connection = shadowOf(app).boundServiceConnections.single()
 
@@ -150,8 +150,8 @@ class BugTrackNdkCrashServiceTest {
     val binder = configure(true)
     val context = UnconnectedContext()
     options.timerExecutorService = DeferredExecutorService()
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
-      native.`when`<Int> { com.ciplnew.bugtracking.ndk.BugTrackNdk.dupCrashShmFd() }.thenReturn(-1)
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
+      native.`when`<Int> { io.sentry.ndk.SentryNdk.dupCrashShmFd() }.thenReturn(-1)
       val connection = BugTrackNdkCrashService.start(context, options)!!
 
       connection.close()
@@ -164,9 +164,9 @@ class BugTrackNdkCrashServiceTest {
   @Test
   fun `init unbinds when native init fails`() {
     configure(true)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
       native
-        .`when`<Any> { com.ciplnew.bugtracking.ndk.BugTrackNdk.init(any<NdkOptions>()) }
+        .`when`<Any> { io.sentry.ndk.SentryNdk.init(any<NdkOptions>()) }
         .thenThrow(UnsatisfiedLinkError())
 
       assertFailsWith<UnsatisfiedLinkError> { BugTrackNdkOutproc.init(app, options) }
@@ -179,20 +179,20 @@ class BugTrackNdkCrashServiceTest {
   @Test
   fun `init fails when the service does not bind`() {
     shadowOf(app).declareComponentUnbindable(component)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
       assertFailsWith<IllegalStateException> { BugTrackNdkOutproc.init(app, options) }
 
-      native.verify({ com.ciplnew.bugtracking.ndk.BugTrackNdk.init(any<NdkOptions>()) }, never())
+      native.verify({ io.sentry.ndk.SentryNdk.init(any<NdkOptions>()) }, never())
     }
   }
 
   @Test
   fun `reattaches when the restarted service connects again`() {
     val binder = configure(true)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
-      native.`when`<Int> { com.ciplnew.bugtracking.ndk.BugTrackNdk.dupCrashShmFd() }.thenReturn(42)
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
+      native.`when`<Int> { io.sentry.ndk.SentryNdk.dupCrashShmFd() }.thenReturn(42)
       native
-        .`when`<Boolean> { com.ciplnew.bugtracking.ndk.BugTrackNdk.reattachCrashDaemon(any(), any(), any()) }
+        .`when`<Boolean> { io.sentry.ndk.SentryNdk.reattachCrashDaemon(any(), any(), any()) }
         .thenReturn(true)
       val connection = BugTrackNdkCrashService.start(app, options)!!
 
@@ -200,22 +200,22 @@ class BugTrackNdkCrashServiceTest {
       connection.onServiceConnected(component, binder)
 
       assertThat(binder.transactions).isEqualTo(2)
-      native.verify { com.ciplnew.bugtracking.ndk.BugTrackNdk.reattachCrashDaemon(any(), any(), any()) }
+      native.verify { io.sentry.ndk.SentryNdk.reattachCrashDaemon(any(), any(), any()) }
     }
   }
 
   @Test
   fun `does not reattach without a crash IPC`() {
     val binder = configure(true)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
-      native.`when`<Int> { com.ciplnew.bugtracking.ndk.BugTrackNdk.dupCrashShmFd() }.thenReturn(-1)
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
+      native.`when`<Int> { io.sentry.ndk.SentryNdk.dupCrashShmFd() }.thenReturn(-1)
       val connection = BugTrackNdkCrashService.start(app, options)!!
 
       connection.onServiceConnected(component, binder)
 
       assertThat(binder.transactions).isEqualTo(1)
       native.verify(
-        { com.ciplnew.bugtracking.ndk.BugTrackNdk.reattachCrashDaemon(any(), any(), any()) },
+        { io.sentry.ndk.SentryNdk.reattachCrashDaemon(any(), any(), any()) },
         never(),
       )
     }
@@ -224,7 +224,7 @@ class BugTrackNdkCrashServiceTest {
   @Test
   fun `binds again when the binding died`() {
     configure(true)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use {
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use {
       val connection = BugTrackNdkCrashService.start(app, options)!!
 
       connection.onBindingDied(component)
@@ -241,10 +241,10 @@ class BugTrackNdkCrashServiceTest {
     val context = UnconnectedContext()
     val executor = DeferredExecutorService()
     options.timerExecutorService = executor
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
-      native.`when`<Int> { com.ciplnew.bugtracking.ndk.BugTrackNdk.dupCrashShmFd() }.thenReturn(42)
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
+      native.`when`<Int> { io.sentry.ndk.SentryNdk.dupCrashShmFd() }.thenReturn(42)
       native
-        .`when`<Boolean> { com.ciplnew.bugtracking.ndk.BugTrackNdk.reattachCrashDaemon(any(), any(), any()) }
+        .`when`<Boolean> { io.sentry.ndk.SentryNdk.reattachCrashDaemon(any(), any(), any()) }
         .thenReturn(true)
       val connection = BugTrackNdkCrashService.start(context, options)!!
       executor.runAll()
@@ -259,13 +259,13 @@ class BugTrackNdkCrashServiceTest {
   @Test
   fun `init fails without shared memory`() {
     configure(true)
-    Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { native ->
-      native.`when`<Int> { com.ciplnew.bugtracking.ndk.BugTrackNdk.createCrashShm(any<String>()) }.thenReturn(-1)
+    Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { native ->
+      native.`when`<Int> { io.sentry.ndk.SentryNdk.createCrashShm(any<String>()) }.thenReturn(-1)
 
       assertFailsWith<IllegalStateException> { BugTrackNdkOutproc.init(app, options) }
 
       assertThat(shadowOf(app).boundServiceConnections).isEmpty()
-      native.verify({ com.ciplnew.bugtracking.ndk.BugTrackNdk.init(any<NdkOptions>()) }, never())
+      native.verify({ io.sentry.ndk.SentryNdk.init(any<NdkOptions>()) }, never())
     }
   }
 
@@ -287,7 +287,7 @@ class BugTrackNdkCrashServiceTest {
   }
 
   @Test
-  @Config(instrumentedPackages = ["com.ciplnew.bugtracking.ndk"], shadows = [BlockingCrashDaemonShadow::class])
+  @Config(instrumentedPackages = ["io.sentry.ndk"], shadows = [BlockingCrashDaemonShadow::class])
   fun `starts a daemon for a relaunched app while the previous one finishes`() {
     val service = Robolectric.setupService(BugTrackNdkCrashService::class.java)
     try {
@@ -304,7 +304,7 @@ class BugTrackNdkCrashServiceTest {
   }
 
   @Test
-  @Config(instrumentedPackages = ["com.ciplnew.bugtracking.ndk"], shadows = [CrashDaemonShadow::class])
+  @Config(instrumentedPackages = ["io.sentry.ndk"], shadows = [CrashDaemonShadow::class])
   fun `sends the merged envelope and writes the marker`() {
     val service = Robolectric.setupService(BugTrackNdkCrashService::class.java)
     val envelope = writeNativeEnvelope(timestamp = 1000)
@@ -319,7 +319,7 @@ class BugTrackNdkCrashServiceTest {
   }
 
   @Test
-  @Config(instrumentedPackages = ["com.ciplnew.bugtracking.ndk"], shadows = [CrashDaemonShadow::class])
+  @Config(instrumentedPackages = ["io.sentry.ndk"], shadows = [CrashDaemonShadow::class])
   fun `writes the marker when the merged envelope is kept`() {
     val service = Robolectric.setupService(BugTrackNdkCrashService::class.java)
     val envelope = writeNativeEnvelope(timestamp = 1000)
@@ -333,7 +333,7 @@ class BugTrackNdkCrashServiceTest {
   }
 
   @Test
-  @Config(instrumentedPackages = ["com.ciplnew.bugtracking.ndk"], shadows = [CrashDaemonShadow::class])
+  @Config(instrumentedPackages = ["io.sentry.ndk"], shadows = [CrashDaemonShadow::class])
   fun `keeps a newer marker`() {
     val service = Robolectric.setupService(BugTrackNdkCrashService::class.java)
     val envelope = writeNativeEnvelope(timestamp = 1000)
@@ -349,7 +349,7 @@ class BugTrackNdkCrashServiceTest {
   }
 
   @Test
-  @Config(instrumentedPackages = ["com.ciplnew.bugtracking.ndk"], shadows = [CrashDaemonShadow::class])
+  @Config(instrumentedPackages = ["io.sentry.ndk"], shadows = [CrashDaemonShadow::class])
   fun `writes the marker when the send fails`() {
     val service = Robolectric.setupService(BugTrackNdkCrashService::class.java)
     val envelope = writeNativeEnvelope(timestamp = 1000)
@@ -364,7 +364,7 @@ class BugTrackNdkCrashServiceTest {
   }
 
   @Test
-  @Config(instrumentedPackages = ["com.ciplnew.bugtracking.ndk"], shadows = [CrashDaemonShadow::class])
+  @Config(instrumentedPackages = ["io.sentry.ndk"], shadows = [CrashDaemonShadow::class])
   fun `sends without a tombstone when the app did not crash natively`() {
     val service = Robolectric.setupService(BugTrackNdkCrashService::class.java)
     val envelope = writeNativeEnvelope(timestamp = 1000)
@@ -379,7 +379,7 @@ class BugTrackNdkCrashServiceTest {
   }
 
   @Test
-  @Config(instrumentedPackages = ["com.ciplnew.bugtracking.ndk"], shadows = [CrashDaemonShadow::class])
+  @Config(instrumentedPackages = ["io.sentry.ndk"], shadows = [CrashDaemonShadow::class])
   fun `sends without a tombstone when it does not parse`() {
     val service = Robolectric.setupService(BugTrackNdkCrashService::class.java)
     val envelope = writeNativeEnvelope(timestamp = 1000)
@@ -394,7 +394,7 @@ class BugTrackNdkCrashServiceTest {
   }
 
   @Test
-  @Config(instrumentedPackages = ["com.ciplnew.bugtracking.ndk"], shadows = [CrashDaemonShadow::class])
+  @Config(instrumentedPackages = ["io.sentry.ndk"], shadows = [CrashDaemonShadow::class])
   fun `writes the marker when the tombstone stays unavailable`() {
     val service = Robolectric.setupService(BugTrackNdkCrashService::class.java)
     val envelope = writeNativeEnvelope(timestamp = 1000)
@@ -545,7 +545,7 @@ class BugTrackNdkCrashServiceTest {
       .also { shadowOf(app).setComponentNameAndServiceForBindService(component, it) }
 }
 
-@Implements(com.ciplnew.bugtracking.ndk.BugTrackNdk::class)
+@Implements(io.sentry.ndk.SentryNdk::class)
 class BlockingCrashDaemonShadow {
   companion object {
     val daemons = LinkedBlockingQueue<List<Any>>()
@@ -569,7 +569,7 @@ class BlockingCrashDaemonShadow {
   }
 }
 
-@Implements(com.ciplnew.bugtracking.ndk.BugTrackNdk::class)
+@Implements(io.sentry.ndk.SentryNdk::class)
 class CrashDaemonShadow {
   companion object {
     var envelopePath = ""

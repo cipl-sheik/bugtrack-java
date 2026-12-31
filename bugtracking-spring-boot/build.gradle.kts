@@ -1,3 +1,4 @@
+import java.util.zip.ZipFile
 import net.ltgt.gradle.errorprone.errorprone
 import org.jetbrains.kotlin.gradle.tasks.KotlinCompile
 import org.springframework.boot.gradle.plugin.SpringBootPlugin
@@ -50,10 +51,62 @@ tasks.withType<JavaCompile>().configureEach {
 base.archivesName.set("bugtracking-spring-boot")
 
 evaluationDependsOn(":bugtracking")
+
 evaluationDependsOn(":bugtracking-servlet-jakarta")
+
 evaluationDependsOn(":bugtracking-spring-jakarta")
+
 evaluationDependsOn(":bugtracking-spring-boot-jakarta")
+
 evaluationDependsOn(":bugtracking-reactor")
+
+val bundledJarTasks =
+  listOf(
+    ":bugtracking",
+    ":bugtracking-servlet-jakarta",
+    ":bugtracking-spring-jakarta",
+    ":bugtracking-spring-boot-jakarta",
+    ":bugtracking-reactor",
+  )
+
+val bundledJars = bundledJarTasks.map { path ->
+  project(path).tasks.named<Jar>("jar").flatMap { it.archiveFile }
+}
+
+val mergeBundledServiceFiles =
+  tasks.register("mergeBundledServiceFiles") {
+    val outputDir = layout.buildDirectory.dir("merged-bundle-services")
+    outputs.dir(outputDir)
+    inputs.files(bundledJars)
+    doLast {
+      val destRoot = outputDir.get().asFile
+      destRoot.deleteRecursively()
+      destRoot.mkdirs()
+      val merged = linkedMapOf<String, LinkedHashSet<String>>()
+      inputs.files.forEach { jarFile ->
+        ZipFile(jarFile).use { zip ->
+          zip
+            .entries()
+            .asSequence()
+            .filter { !it.isDirectory && it.name.startsWith("META-INF/services/") }
+            .forEach { entry ->
+              val lines = merged.getOrPut(entry.name) { linkedSetOf() }
+              zip.getInputStream(entry).bufferedReader().useLines { fileLines ->
+                fileLines
+                  .map { it.trim() }
+                  .filter { it.isNotEmpty() && !it.startsWith("#") }
+                  .forEach { lines.add(it) }
+              }
+            }
+        }
+      }
+      merged.forEach { (relative, lines) ->
+        val out = destRoot.resolve(relative)
+        out.parentFile.mkdirs()
+        out.writeText(lines.joinToString(separator = "\n", postfix = "\n"))
+      }
+    }
+  }
 
 tasks.jar {
   manifest {
@@ -67,22 +120,20 @@ tasks.jar {
     )
   }
   duplicatesStrategy = DuplicatesStrategy.EXCLUDE
-  dependsOn(
-    ":bugtracking:jar",
-    ":bugtracking-servlet-jakarta:jar",
-    ":bugtracking-spring-jakarta:jar",
-    ":bugtracking-spring-boot-jakarta:jar",
-    ":bugtracking-reactor:jar",
-  )
-  from(zipTree(project(":bugtracking").tasks.named<Jar>("jar").map { it.archiveFile }))
-  from(zipTree(project(":bugtracking-servlet-jakarta").tasks.named<Jar>("jar").map { it.archiveFile }))
-  from(zipTree(project(":bugtracking-spring-jakarta").tasks.named<Jar>("jar").map { it.archiveFile }))
-  from(zipTree(project(":bugtracking-spring-boot-jakarta").tasks.named<Jar>("jar").map { it.archiveFile }))
-  from(zipTree(project(":bugtracking-reactor").tasks.named<Jar>("jar").map { it.archiveFile }))
+  dependsOn(mergeBundledServiceFiles)
+  bundledJarTasks.forEach { path ->
+    dependsOn("$path:jar")
+    from(zipTree(project(path).tasks.named<Jar>("jar").map { it.archiveFile })) {
+      exclude("META-INF/MANIFEST.MF")
+      exclude("META-INF/services/**")
+    }
+  }
+  from(mergeBundledServiceFiles)
 }
 
 afterEvaluate {
-  extensions.findByType(org.gradle.api.publish.PublishingExtension::class.java)
+  extensions
+    .findByType(org.gradle.api.publish.PublishingExtension::class.java)
     ?.publications
     ?.withType(org.gradle.api.publish.maven.MavenPublication::class.java)
     ?.configureEach { artifactId = "bugtracking-spring-boot" }

@@ -1,7 +1,7 @@
 package com.ciplnew.bugtracking.android.ndk
 
 import com.ciplnew.bugtracking.android.core.BugTrackAndroidOptions
-import com.ciplnew.bugtracking.ndk.NdkOptions
+import io.sentry.ndk.NdkOptions
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNotNull
@@ -24,9 +24,9 @@ class BugTrackNdkTest {
         },
       closure: () -> Unit,
     ) {
-      Mockito.mockStatic(com.ciplnew.bugtracking.ndk.BugTrackNdk::class.java).use { utils ->
+      Mockito.mockStatic(io.sentry.ndk.SentryNdk::class.java).use { utils ->
         utils
-          .`when`<Any> { com.ciplnew.bugtracking.ndk.BugTrackNdk.init(any<NdkOptions>()) }
+          .`when`<Any> { io.sentry.ndk.SentryNdk.init(any<NdkOptions>()) }
           .doAnswer { capturedOptions = it.arguments[0] as NdkOptions }
         BugTrackNdk.init(options)
         closure.invoke()

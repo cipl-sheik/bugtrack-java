@@ -1,8 +1,8 @@
 # Upstream
 
-This repository is a fork of the official BugTrack Java SDK, adapted to send AppRadar error events.
+This repository is a fork of the official Java SDK, adapted to send AppRadar error events.
 
-- Upstream: https://github.com/getbugtracking/bugtracking-java
+- Upstream: https://github.com/getsentry/sentry-java
 - Tag: `8.69.1`
 - Commit: `5d56fdcdcf11c33073471f7b033651eb5c93d5bb`
 - Cloned: 2026-12-30

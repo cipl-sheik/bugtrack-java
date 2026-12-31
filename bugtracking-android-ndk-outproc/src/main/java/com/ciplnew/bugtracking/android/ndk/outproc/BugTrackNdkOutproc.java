@@ -8,8 +8,8 @@ import com.ciplnew.bugtracking.android.core.BugTrackAndroidOptions;
 import com.ciplnew.bugtracking.android.ndk.DebugImagesLoader;
 import com.ciplnew.bugtracking.android.ndk.NdkScopeObserver;
 import com.ciplnew.bugtracking.internal.LegacyOptionsBridge;
-import com.ciplnew.bugtracking.ndk.NativeModuleListLoader;
-import com.ciplnew.bugtracking.ndk.NdkOptions;
+import io.sentry.ndk.NativeModuleListLoader;
+import io.sentry.ndk.NdkOptions;
 import com.ciplnew.bugtracking.protocol.SdkVersion;
 import com.ciplnew.bugtracking.util.Objects;
 import java.util.concurrent.CountDownLatch;
@@ -37,7 +37,7 @@ public final class BugTrackNdkOutproc {
             () -> {
               try {
                 //noinspection UnstableApiUsage
-                com.ciplnew.bugtracking.ndk.BugTrackNdk.loadNativeLibraries();
+                io.sentry.ndk.SentryNdk.loadNativeLibraries();
               } catch (UnsatisfiedLinkError e) {
                 // ignored
                 // if loadLibrary() fails, the later init() will throw an exception anyway
@@ -89,11 +89,11 @@ public final class BugTrackNdkOutproc {
         final int handlerStrategy = options.getNdkHandlerStrategy();
         if (handlerStrategy == NdkHandlerStrategy.BUGTRACK_HANDLER_STRATEGY_DEFAULT.getValue()) {
           ndkOptions.setNdkHandlerStrategy(
-              com.ciplnew.bugtracking.ndk.NdkHandlerStrategy.BUGTRACK_HANDLER_STRATEGY_DEFAULT);
+              io.sentry.ndk.NdkHandlerStrategy.SENTRY_HANDLER_STRATEGY_DEFAULT);
         } else if (handlerStrategy
             == NdkHandlerStrategy.BUGTRACK_HANDLER_STRATEGY_CHAIN_AT_START.getValue()) {
           ndkOptions.setNdkHandlerStrategy(
-              com.ciplnew.bugtracking.ndk.NdkHandlerStrategy.BUGTRACK_HANDLER_STRATEGY_CHAIN_AT_START);
+              io.sentry.ndk.NdkHandlerStrategy.SENTRY_HANDLER_STRATEGY_CHAIN_AT_START);
         }
 
         final @Nullable Double tracesSampleRate = options.getTracesSampleRate();
@@ -117,7 +117,7 @@ public final class BugTrackNdkOutproc {
         boolean initialized = false;
         try {
           //noinspection UnstableApiUsage
-          com.ciplnew.bugtracking.ndk.BugTrackNdk.init(ndkOptions);
+          io.sentry.ndk.SentryNdk.init(ndkOptions);
           initialized = true;
         } finally {
           if (!initialized) {
@@ -147,7 +147,7 @@ public final class BugTrackNdkOutproc {
     try {
       if (loadLibraryLatch.await(2000, TimeUnit.MILLISECONDS)) {
         //noinspection UnstableApiUsage
-        com.ciplnew.bugtracking.ndk.BugTrackNdk.close();
+        io.sentry.ndk.SentryNdk.close();
       } else {
         throw new IllegalStateException("Timeout waiting for BugTrack NDK library to load");
       }

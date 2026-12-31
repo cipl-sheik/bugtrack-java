@@ -7,7 +7,7 @@ import com.ciplnew.bugtracking.IBugTrackExecutorService
 import com.ciplnew.bugtracking.JsonSerializer
 import com.ciplnew.bugtracking.BugTrackLevel
 import com.ciplnew.bugtracking.BugTrackOptions
-import com.ciplnew.bugtracking.ndk.INativeScope
+import io.sentry.ndk.INativeScope
 import com.ciplnew.bugtracking.protocol.User
 import com.ciplnew.bugtracking.test.DeferredExecutorService
 import com.ciplnew.bugtracking.test.ImmediateExecutorService

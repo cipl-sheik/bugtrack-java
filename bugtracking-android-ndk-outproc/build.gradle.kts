@@ -74,7 +74,7 @@ dependencies {
   api(projects.bugtracking)
   api(projects.bugtrackingAndroidCore)
   // the outproc backend replaces the inproc one
-  api(projects.bugtrackingAndroidNdk) { exclude(group = "com.ciplnew.bugtracking", module = "bugtracking-native-ndk") }
+  api(projects.bugtrackingAndroidNdk) { exclude(group = "io.sentry", module = "sentry-native-ndk") }
 
   compileOnly(libs.jetbrains.annotations)
 

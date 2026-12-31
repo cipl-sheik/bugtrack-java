@@ -5,7 +5,7 @@ import com.ciplnew.bugtracking.BugTrackLevel;
 import com.ciplnew.bugtracking.BugTrackOptions;
 import com.ciplnew.bugtracking.android.core.IDebugImagesLoader;
 import com.ciplnew.bugtracking.android.core.BugTrackAndroidOptions;
-import com.ciplnew.bugtracking.ndk.NativeModuleListLoader;
+import io.sentry.ndk.NativeModuleListLoader;
 import com.ciplnew.bugtracking.protocol.DebugImage;
 import com.ciplnew.bugtracking.util.AutoClosableReentrantLock;
 import com.ciplnew.bugtracking.util.Objects;
@@ -51,10 +51,10 @@ public final class DebugImagesLoader implements IDebugImagesLoader {
     try (final @NotNull IBugTrackLifecycleToken ignored = debugImagesLock.acquire()) {
       if (debugImages == null) {
         try {
-          final com.ciplnew.bugtracking.ndk.DebugImage[] debugImagesArr = moduleListLoader.loadModuleList();
+          final io.sentry.ndk.DebugImage[] debugImagesArr = moduleListLoader.loadModuleList();
           if (debugImagesArr != null) {
             debugImages = new ArrayList<>(debugImagesArr.length);
-            for (com.ciplnew.bugtracking.ndk.DebugImage d : debugImagesArr) {
+            for (io.sentry.ndk.DebugImage d : debugImagesArr) {
               final DebugImage debugImage = new DebugImage();
               debugImage.setCodeFile(d.getCodeFile());
               debugImage.setDebugFile(d.getDebugFile());

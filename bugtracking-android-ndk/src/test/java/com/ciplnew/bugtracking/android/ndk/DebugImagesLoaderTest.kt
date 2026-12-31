@@ -1,7 +1,7 @@
 package com.ciplnew.bugtracking.android.ndk
 
 import com.ciplnew.bugtracking.android.core.BugTrackAndroidOptions
-import com.ciplnew.bugtracking.ndk.NativeModuleListLoader
+import io.sentry.ndk.NativeModuleListLoader
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -40,7 +40,7 @@ class DebugImagesLoaderTest {
     whenever(fixture.nativeLoader.loadModuleList()).thenReturn(arrayOf())
     assertNotNull(sut.loadDebugImages())
 
-    whenever(fixture.nativeLoader.loadModuleList()).thenReturn(arrayOf(com.ciplnew.bugtracking.ndk.DebugImage()))
+    whenever(fixture.nativeLoader.loadModuleList()).thenReturn(arrayOf(io.sentry.ndk.DebugImage()))
     assertTrue(sut.loadDebugImages()!!.isEmpty())
   }
 
@@ -86,19 +86,19 @@ class DebugImagesLoaderTest {
     val sut = fixture.getSut()
 
     val image1 =
-      com.ciplnew.bugtracking.ndk.DebugImage().apply {
+      io.sentry.ndk.DebugImage().apply {
         imageAddr = "0x1000"
         imageSize = 0x1000L
       }
 
     val image2 =
-      com.ciplnew.bugtracking.ndk.DebugImage().apply {
+      io.sentry.ndk.DebugImage().apply {
         imageAddr = "0x2000"
         imageSize = 0x1000L
       }
 
     val image3 =
-      com.ciplnew.bugtracking.ndk.DebugImage().apply {
+      io.sentry.ndk.DebugImage().apply {
         imageAddr = "0x3000"
         imageSize = 0x1000L
       }
@@ -118,13 +118,13 @@ class DebugImagesLoaderTest {
     val sut = fixture.getSut()
 
     val image1 =
-      com.ciplnew.bugtracking.ndk.DebugImage().apply {
+      io.sentry.ndk.DebugImage().apply {
         imageAddr = "0x1000"
         imageSize = 0x1000L
       }
 
     val image2 =
-      com.ciplnew.bugtracking.ndk.DebugImage().apply {
+      io.sentry.ndk.DebugImage().apply {
         imageAddr = "0x2000"
         imageSize = 0x1000L
       }
@@ -142,13 +142,13 @@ class DebugImagesLoaderTest {
     val sut = fixture.getSut()
 
     val image1 =
-      com.ciplnew.bugtracking.ndk.DebugImage().apply {
+      io.sentry.ndk.DebugImage().apply {
         imageAddr = "0x1000"
         imageSize = 0x1000L
       }
 
     val image2 =
-      com.ciplnew.bugtracking.ndk.DebugImage().apply {
+      io.sentry.ndk.DebugImage().apply {
         imageAddr = "0x2000"
         imageSize = 0x1000L
       }
@@ -166,19 +166,19 @@ class DebugImagesLoaderTest {
     val sut = fixture.getSut()
 
     val image1 =
-      com.ciplnew.bugtracking.ndk.DebugImage().apply {
+      io.sentry.ndk.DebugImage().apply {
         imageAddr = "0xNotANumber"
         imageSize = 0x1000L
       }
 
     val image2 =
-      com.ciplnew.bugtracking.ndk.DebugImage().apply {
+      io.sentry.ndk.DebugImage().apply {
         imageAddr = "0x2000"
         imageSize = null
       }
 
     val image3 =
-      com.ciplnew.bugtracking.ndk.DebugImage().apply {
+      io.sentry.ndk.DebugImage().apply {
         imageAddr = "0x5000"
         imageSize = 0x1000L
       }

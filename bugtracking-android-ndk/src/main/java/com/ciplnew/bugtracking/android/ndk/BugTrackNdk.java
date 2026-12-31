@@ -4,8 +4,8 @@ import android.content.Context;
 import com.ciplnew.bugtracking.android.core.NdkHandlerStrategy;
 import com.ciplnew.bugtracking.android.core.BugTrackAndroidOptions;
 import com.ciplnew.bugtracking.internal.LegacyOptionsBridge;
-import com.ciplnew.bugtracking.ndk.NativeModuleListLoader;
-import com.ciplnew.bugtracking.ndk.NdkOptions;
+import io.sentry.ndk.NativeModuleListLoader;
+import io.sentry.ndk.NdkOptions;
 import com.ciplnew.bugtracking.util.Objects;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
@@ -25,7 +25,7 @@ public final class BugTrackNdk {
             () -> {
               try {
                 //noinspection UnstableApiUsage
-                com.ciplnew.bugtracking.ndk.BugTrackNdk.loadNativeLibraries();
+                io.sentry.ndk.SentryNdk.loadNativeLibraries();
               } catch (Throwable t) {
                 // ignored
                 // if loadLibrary() fails, the later init() will throw an exception anyway
@@ -72,11 +72,11 @@ public final class BugTrackNdk {
         final int handlerStrategy = options.getNdkHandlerStrategy();
         if (handlerStrategy == NdkHandlerStrategy.BUGTRACK_HANDLER_STRATEGY_DEFAULT.getValue()) {
           ndkOptions.setNdkHandlerStrategy(
-              com.ciplnew.bugtracking.ndk.NdkHandlerStrategy.BUGTRACK_HANDLER_STRATEGY_DEFAULT);
+              io.sentry.ndk.NdkHandlerStrategy.SENTRY_HANDLER_STRATEGY_DEFAULT);
         } else if (handlerStrategy
             == NdkHandlerStrategy.BUGTRACK_HANDLER_STRATEGY_CHAIN_AT_START.getValue()) {
           ndkOptions.setNdkHandlerStrategy(
-              com.ciplnew.bugtracking.ndk.NdkHandlerStrategy.BUGTRACK_HANDLER_STRATEGY_CHAIN_AT_START);
+              io.sentry.ndk.NdkHandlerStrategy.SENTRY_HANDLER_STRATEGY_CHAIN_AT_START);
         }
 
         final @Nullable Double tracesSampleRate = options.getTracesSampleRate();
@@ -90,7 +90,7 @@ public final class BugTrackNdk {
         ndkOptions.setAppHangTimeoutMillis(options.getNdkAppHangTimeoutIntervalMillis());
 
         //noinspection UnstableApiUsage
-        com.ciplnew.bugtracking.ndk.BugTrackNdk.init(ndkOptions);
+        io.sentry.ndk.SentryNdk.init(ndkOptions);
 
         // only add scope sync observer if the scope sync is enabled.
         if (options.isEnableScopeSync()) {
@@ -114,7 +114,7 @@ public final class BugTrackNdk {
     try {
       if (loadLibraryLatch.await(2000, TimeUnit.MILLISECONDS)) {
         //noinspection UnstableApiUsage
-        com.ciplnew.bugtracking.ndk.BugTrackNdk.close();
+        io.sentry.ndk.SentryNdk.close();
       } else {
         throw new IllegalStateException("Timeout waiting for BugTrack NDK library to load");
       }

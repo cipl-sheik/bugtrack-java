@@ -42,7 +42,7 @@ internal class DistributionHttpClient(private val options: BugTrackOptions) {
     val orgSlug = distributionOptions.orgSlug
     val projectSlug = distributionOptions.projectSlug
     val authToken = distributionOptions.orgAuthToken
-    val baseUrl = distributionOptions.bugtrackingBaseUrl
+    val baseUrl = distributionOptions.bugtrackBaseUrl
 
     check(!orgSlug.isNullOrEmpty() && !projectSlug.isNullOrEmpty() && !authToken.isNullOrEmpty()) {
       "Missing required distribution configuration: orgSlug, projectSlug, or orgAuthToken"
@@ -83,7 +83,7 @@ internal class DistributionHttpClient(private val options: BugTrackOptions) {
       connection.setRequestProperty("Accept", "application/json")
       connection.setRequestProperty(
         "User-Agent",
-        checkNotNull(options.bugtrackingClientName) { "bugtrackingClientName must be set" },
+        checkNotNull(options.bugTrackClientName) { "bugTrackClientName must be set" },
       )
       connection.connectTimeout = options.connectionTimeoutMillis
       connection.readTimeout = options.readTimeoutMillis
