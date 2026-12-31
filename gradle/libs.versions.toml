@@ -1,6 +1,6 @@
 [versions]
 animalsniffer = "2.0.1"
-apollo = "2.5.9"
+apollo = "2.5.14"
 androidxLifecycle = "2.2.0"
 androidxNavigation = "2.9.8"
 androidxNavigation3 = "1.1.5"
@@ -95,10 +95,10 @@ apache-httpclient = { module = "org.apache.httpcomponents.client5:httpclient5", 
 apollo2-coroutines = { module = "com.apollographql.apollo:apollo-coroutines-support", version.ref = "apollo" }
 apollo2-runtime = { module = "com.apollographql.apollo:apollo-runtime", version.ref = "apollo" }
 apollo3-kotlin = { module = "com.apollographql.apollo3:apollo-runtime", version = "3.8.6" }
-apollo4-kotlin = { module = "com.apollographql.apollo:apollo-runtime", version = "4.1.1" }
+apollo4-kotlin = { module = "com.apollographql.apollo:apollo-runtime", version = "2.5.14" }
 # bugtracking-apollo-5 compiles against 5.0.0 (supported floor) and tests against the latest 5.x
-apollo5-kotlin = { module = "com.apollographql.apollo:apollo-runtime", version = "5.0.0" }
-apollo5-kotlin-latest = { module = "com.apollographql.apollo:apollo-runtime", version = "5.1.0" }
+apollo5-kotlin = { module = "com.apollographql.apollo:apollo-runtime", version = "2.5.14" }
+apollo5-kotlin-latest = { module = "com.apollographql.apollo:apollo-runtime", version = "2.5.14" }
 androidx-appcompat = { module = "androidx.appcompat:appcompat", version = "1.8.0" }
 androidx-annotation = { module = "androidx.annotation:annotation", version = "1.11.0" }
 androidx-activity = { module = "androidx.activity:activity", version = "1.8.2" }
