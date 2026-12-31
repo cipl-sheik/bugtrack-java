@@ -136,6 +136,10 @@ private fun Project.configurePublishing(
   }
 
   if (name in CUSTOMER_PUBLISHED_ARTIFACTS) {
+    extensions.configure<MavenPublishBaseExtension> {
+      publishToMavenCentral()
+      signAllPublications()
+    }
     stripUnpublishedSdkDependencies()
   }
 }
